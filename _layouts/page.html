@@ -26,7 +26,7 @@ layout: default
 
     {% if page.image %}
     <div class="page-image">
-      <img src="{{ site.baseurl }}{{ page.image | escape }}" alt="{{ page.image_alt | default: page.title | escape }}" fetchpriority="high" decoding="async">
+      <img src="{{ site.baseurl }}{{ page.image | escape }}" alt="{{ page.image_alt | default: page.title | escape }}" fetchpriority="high" decoding="async"{% if page.image_width %} width="{{ page.image_width }}"{% endif %}{% if page.image_height %} height="{{ page.image_height }}"{% endif %}>
     </div>
     {% endif %}
 
@@ -62,7 +62,7 @@ layout: default
           <div class="section__info">
             <div class="section__head__small">
               <h2 class="section__title">{{ t.recent_posts | default: "Recent Posts" }}</h2>
-              <a class="section__link" href="{{ site.baseurl }}/">{{ t.back_home | default: "Back to homepage" }} <i class="ion ion-ios-arrow-round-forward"></i></a>
+              <a class="section__link" href="{{ site.baseurl }}/">{{ t.back_home | default: "Back to homepage" }} {% include icon.html name='arrow-forward' %}</a>
             </div>
           </div>
         </div>

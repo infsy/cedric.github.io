@@ -17,7 +17,7 @@
         {% assign offset = paginator.page | minus: 1 | times: site.paginate %}
       {% endif %}
       {% for post in lang_posts limit: site.paginate offset: offset %}
-        {% include article.html %}
+        {% include article.html is_lcp=forloop.first eager_index=forloop.index %}
       {% endfor %}
     {% endif %}
   </div>

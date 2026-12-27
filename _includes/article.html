@@ -1,4 +1,4 @@
-<div class="article col col-4 col-d-6 col-t-12 animate grid__post">
+<div class="article col col-4 col-d-6 col-t-12 animate grid__post"{% if include.with_tags_data %} data-tags=",{{ post.tags | join: ',' | downcase | escape }},"{% endif %}>
   <div class="article__inner">
 
     <div class="article__head">
@@ -12,7 +12,13 @@
 
       <a class="article__image" href="{{ post.url | prepend: site.baseurl | escape }}">
       {% if post.image %}
+        {% if include.is_lcp %}
+        <img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.image_alt | default: post.title | escape }}" fetchpriority="high" decoding="async" width="1200" height="675">
+        {% elsif include.eager_index and include.eager_index <= 3 %}
+        <img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.image_alt | default: post.title | escape }}" decoding="async" width="1200" height="675">
+        {% else %}
         <img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy" decoding="async" width="1200" height="675">
+        {% endif %}
       {% endif %}
       </a>
 

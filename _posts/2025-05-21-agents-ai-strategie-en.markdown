@@ -3,7 +3,7 @@ lang: en
 permalink: /agents-ai-strategie
 layout: post
 title: The Right Strategies for Implementing AI Agents
-description: The internet is buzzing with news about AI agents. But how do you implement them successfully, and why?
+description: "AI agents are everywhere right now, but moving past demos takes discipline. Here is how to build, govern, and deploy AI agents that work."
 date: 2025-05-21 08:15:35 -0500
 author: cedric
 image: '/images/covers/cat-in-genai.jpeg'

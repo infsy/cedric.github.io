@@ -2,10 +2,12 @@
 lang: fr
 layout: page
 title: À propos
-seo_title: "À propos de Cédric Thibault – Sécurité Cloud et GenAI"
+seo_title: "À propos de Cédric Thibault : Sécurité Cloud"
 description: "Cédric Thibault est associé en cybersécurité et sécurité infonuagique chez KPMG Canada à Québec, avec plus de 30 ans d'expérience en TI, Cloud et GenAI."
 permalink: /about/
 image: '/images/headshot.jpg'
+image_width: 800
+image_height: 650
 image_alt: 'Portrait de Cédric Thibault, spécialiste en cybersécurité et sécurité Cloud'
 image_caption: 'Photo personnelle'
 ---

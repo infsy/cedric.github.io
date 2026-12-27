@@ -52,4 +52,4 @@ ParameterValue=arn:aws:events:ca-central-1:VOTRECOMPTEID:event-bus/scp-errors-ev
 ***
 Vous avez désormais 2 possibilités sous Cloudwatch. Soit surveillez directement vos logs, en consultant le Log Group ```/aws/events/scp-error-events``` soit de créer un dashboard utilisant le Log Group.
 
-![Tableau de bord CloudWatch pour suivre les blocages des SCP AWS](/images/dashboardCloudwatch.png)
+![Tableau de bord CloudWatch pour suivre les blocages des SCP AWS](/images/dashboardCloudwatch.png){: width="1200" height="574" loading="lazy" decoding="async"}

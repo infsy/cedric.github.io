@@ -22,7 +22,7 @@ Dans le paysage technologique en constante mutation de l'intelligence artificiel
 Son principe fondamental repose sur la capacité de contextualisation dynamique : le modèle devient capable de comprendre non seulement les données brutes qui lui sont transmises, mais aussi l'environnement complexe dans lequel ces données s'inscrivent. 
 Cette approche permet de réduire significativement les erreurs d'interprétation et les fameux "hallucinations" auxquelles sont sujets les modèles d'IA. 
 Mais surtout, cela permet également aux modèles de GenAI de ne plus seulement fournir de l'information, mais également **d'INTERAGIR** avec les systèmes. C'est ce que l'on appel des agents AI, ou l'agentic AI. **En d'autres termes, le MCP transforme les modèles d'IA de simples observateurs en acteurs capables d'influencer et de modifier leur environnement.**
-![Schéma d'architecture du protocole MCP (Model Context Protocol)](/images/articles/mcp-diagram.jpg "source : https://www.digidop.com/fr/blog/mcp-revolution-ia")
+![Schéma d'architecture du protocole MCP (Model Context Protocol)](/images/articles/mcp-diagram.jpg "source : https://www.digidop.com/fr/blog/mcp-revolution-ia"){: width="1200" height="633" loading="lazy" decoding="async"}
 
 ## Fonctionnement Technique: L'IA Devient Actrice
 

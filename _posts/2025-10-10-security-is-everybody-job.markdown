@@ -25,13 +25,13 @@ Cet article explique pourquoi la décentralisation totale de la sécurité est p
 
 ## Pourquoi la décentralisation totale est dangereuse
 
-#### Diffusion de la responsabilité
+### Diffusion de la responsabilité
 Quand chaque équipe pense que la sécurité est une responsabilité collective, il devient facile de croire que quelqu’un d’autre s’en occupe. Les décisions critiques — choix de configurations, gestion des permissions, politiques fines de journalisation  (Data event dans Cloudtrail par exemple..)  — se retrouvent en suspens ou appliquées de façon incohérente.
 
-#### Charge cognitive et spécialisation
+### Charge cognitive et spécialisation
 Les développeurs et opérationnels ne sont pas toujours experts en sécurité. Leur attention est prioritairement tournée vers la livraison de fonctionnalités et la disponibilité. Leur demander de porter à la fois la responsabilité fonctionnelle et la responsabilité sécuritaire sans support ni formation augmente le risque d’erreurs coûteuses. J'attends toujours de voir des équipes Devops prioriser les tickets sécurité dans leur backlog...
 
-#### Érosion des standards
+### Érosion des standards
 Sans un référentiel central, les pratiques divergent : politiques `IAM` inconsistantes, normes de chiffrement différentes, niveaux de journalisation variables. Ce morcellement rend difficile la supervision, la conformité réglementaire et l’analyse d’incidents à l’échelle de l’organisation.
 
 ## Exemples concrets de conséquences

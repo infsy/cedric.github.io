@@ -15,21 +15,21 @@
             <div class="widget-author__avatar">
               <img src="{{ site.data.settings.author.author__avatar | escape }}" alt="{{ site.data.settings.author.author__name | escape }}" loading="lazy" decoding="async" width="80" height="80">
             </div>
-            <h3 class="widget-author__title">{{ site.data.settings.author.author__name | escape }}</h3>
+            <h2 class="widget-author__title">{{ site.data.settings.author.author__name | escape }}</h2>
             <p class="widget-author__bio">{{ t.author_bio | default: site.data.settings.author.author__bio | escape }}</p>
           </div>
         </div>
 
         <div class="col col-3 col-m-12">
           <div class="widget-footer widget-social">
-            <h3 class="widget-footer__title">{{ t.follow_me | default: "Follow me" }}</h3>
+            <h2 class="widget-footer__title">{{ t.follow_me | default: "Follow me" }}</h2>
             {% if site.data.settings.social %}
             <div class="social">
               <ul class="social__list list-reset">
                 {% for social in site.data.settings.social %}
                 <li class="social__item">
                   <a class="social__link" href="{{ social.link | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name | escape }}">
-                    <i class="ion {{ social.icon | escape }}" style="background-color: {{ social.color | escape }}; color: #ffffff;"></i>
+                    <span class="social__icon" style="background-color: {{ social.color | escape }}; color: #ffffff;">{% include icon.html name=social.icon %}</span>
                     <span>{{ social.name | escape }}</span>
                   </a>
                 </li>
@@ -42,7 +42,7 @@
 
         <div class="col col-3 col-m-12">
           <div class="widget-footer widget-nav">
-            <h3 class="widget-footer__title">{{ t.menu_title | default: "Menu" }}</h3>
+            <h2 class="widget-footer__title">{{ t.menu_title | default: "Menu" }}</h2>
             {% assign footer_menu = site.data.settings.footer__menu__settings[active_lang].menu__items | default: site.data.settings.footer__menu__settings.menu__items %}
             <ul class="widget-nav__list list-reset">
               {% for item in footer_menu %}

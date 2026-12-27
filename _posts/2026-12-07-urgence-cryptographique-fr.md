@@ -4,7 +4,7 @@ layout: post
 permalink: /urgence-cryptographique-post-quantique
 title: "Urgence cryptographique : pourquoi les annonces de la dernière semaine concernent tout le monde"
 page_id: urgence-cryptographique-post-quantique
-seo_title: "Urgence cryptographique : migration post-quantique"
+seo_title: "Urgence crypto : migration post-quantique"
 description: "NSA, CISA et neuf géants tech accélèrent la migration post-quantique après des alertes sur la cryptographie classique. Faits, impacts et actions."
 author: cedric
 date: 2026-12-07 12:24:55 -0500

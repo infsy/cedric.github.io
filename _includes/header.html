@@ -38,7 +38,7 @@
               {% assign item_key = item.title | downcase %}
               {% if item.submenu %}
               <li class="nav__item dropdown">
-                <span class="nav__link dropdown-toggle">{{ t[item_key] | default: item.title | escape }} <i class="ion ion-ios-arrow-down arrow-down"></i></span>
+                <span class="nav__link dropdown-toggle">{{ t[item_key] | default: item.title | escape }} {% include icon.html name='arrow-down' class='arrow-down' %}</span>
                 <div class="dropdown-menu">
                 {% for submenu-item in item.submenu %}
                 {% assign sub_key = submenu-item.title | downcase %}
@@ -68,7 +68,7 @@
           </div>
 
           <div class="nav-button">
-            <i class="nav__icon icon__search ion ion-md-search" role="button" tabindex="0" aria-label="{{ t.search | escape }}"></i>
+            <span class="nav__icon icon__search" role="button" tabindex="0" aria-label="{{ t.search | escape }}">{% include icon.html name='search' %}</span>
           </div>
         </nav>
 

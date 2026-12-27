@@ -4,7 +4,7 @@ layout: post
 permalink: /amazon-bedrock-attaquants-des-la-compromission
 title: "Amazon Bedrock : pourquoi les attaquants s'y intéressent dès la compromission"
 page_id: amazon-bedrock-compromise
-seo_title: "Amazon Bedrock : pourquoi les attaquants le ciblent tôt"
+seo_title: "Amazon Bedrock : cible prioritaire des attaques"
 description: "Les attaquants testent Amazon Bedrock très tôt après une compromission AWS. Voici ce qu'ils recherchent et les contrôles IAM, SCP et détection utiles."
 author: cedric
 date: 2026-11-08 10:12:00

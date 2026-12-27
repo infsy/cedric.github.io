@@ -2,12 +2,13 @@
 lang: fr
 layout: default
 title: Thématiques et mots-clés
-seo_title: "Thématiques et articles : Sécurité Cloud, AWS et IA"
+seo_title: "Thématiques : Sécurité Cloud, AWS et IA"
 description: "Explorez tous les articles de ProtectYourIT classés par thématique : sécurité AWS, cybersécurité Cloud, agents IA, MCP, OWASP et cryptographie."
 permalink: /tags/
 image: '/images/110.jpg'
 ---
 {% assign active_lang = 'fr' %}
+{% assign lang_posts = site.posts | where: "lang", active_lang %}
 {% capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
 {% assign tag_words = site_tags | split:',' | sort %}
 
@@ -22,66 +23,82 @@ image: '/images/110.jpg'
             <p class="page__description">{{ page.description | escape }}</p>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  {% for item in (0..site.tags.size) %}{% unless forloop.last %}
-  {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
-  {% assign lang_tag_posts = site.tags[this_word] | where: "lang", active_lang %}
-  {% if lang_tag_posts.size > 0 %}
+        <nav class="tags__filter" aria-label="Filtrer par thématique">
+          <a href="{{ site.baseurl }}/tags/?tag=all" class="tags__pill is-active" data-tag="all">Toutes ({{ lang_posts.size }})</a>
+          {% for item in (0..site.tags.size) %}{% unless forloop.last %}
+          {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
+          {% assign lang_tag_posts = site.tags[this_word] | where: "lang", active_lang %}
+          {% if lang_tag_posts.size > 0 %}
+          <a href="{{ site.baseurl }}/tags/?tag={{ this_word | downcase | url_encode }}" class="tags__pill" data-tag="{{ this_word | downcase | escape }}">{{ this_word | escape }} ({{ lang_tag_posts.size }})</a>
+          {% endif %}
+          {% endunless %}{% endfor %}
+        </nav>
 
-  <div class="tags__inner" id="{{ this_word | downcase | cgi_escape }}">
-
-    <div class="container">
-      <div class="row">
-        <div class="col col-12">
-          <div class="tag__info">
-            {% for post in lang_tag_posts limit:1 %}
-              {% if post.image != null %}
-              <div class="tag__image">
-                <img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ this_word | capitalize | escape }}" loading="lazy" decoding="async" width="120" height="80">
-              </div>
-              {% endif %}
-            {% endfor %}
-            <h2 class="tag__name">{{ this_word | escape }}</h2>
-            <div class="tag__counter">{{ lang_tag_posts.size }} {% if lang_tag_posts.size < 2 %}article{% else %}articles{% endif %}</div>
-          </div>
+        <div class="tags__active-head">
+          <h2 class="tags__active-title" id="js-tag-title">Tous les articles</h2>
+          <p class="tags__active-count" id="js-tag-count">{{ lang_posts.size }} articles</p>
         </div>
       </div>
     </div>
-
-    <div class="container animate">
-      <div class="row">
-        {% for post in lang_tag_posts %}
-          {% if post.title != null %}
-            {% include article.html %}
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-
   </div>
 
-  {% endif %}
-  {% endunless %}
-  {% endfor %}
-
+  <div class="container animate">
+    <div class="row" id="js-tags-grid">
+      {% for post in lang_posts %}
+        {% if post.title != null %}
+          {% include article.html is_lcp=forloop.first eager_index=forloop.index with_tags_data=true %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
 </section>
 <!-- end tags -->
 
 <script>
   (function() {
-    var params = new URLSearchParams(window.location.search);
-    var tag = params.get("tag");
-    if (tag && tag !== "all") {
-      var targetId = encodeURIComponent(tag.toLowerCase()).replace(/%20/g, "+");
-      var el = document.getElementById(targetId) || document.getElementById(tag.toLowerCase());
-      if (el) {
-        document.querySelectorAll(".tags__inner").forEach(function(tagEl) {
-          if (tagEl !== el) tagEl.classList.add("is-hidden");
-        });
+    var grid = document.getElementById("js-tags-grid");
+    var titleEl = document.getElementById("js-tag-title");
+    var countEl = document.getElementById("js-tag-count");
+    var pills = document.querySelectorAll(".tags__pill");
+    var cards = grid ? grid.querySelectorAll(".grid__post") : [];
+
+    function applyFilter(rawTag, updateUrl) {
+      var tag = (rawTag || "all").toLowerCase().trim();
+      var visible = 0;
+      cards.forEach(function(card) {
+        var tags = card.getAttribute("data-tags") || "";
+        var match = (tag === "all" || tag === "") || tags.indexOf("," + tag + ",") !== -1;
+        card.classList.toggle("is-hidden", !match);
+        if (match) visible++;
+      });
+      pills.forEach(function(pill) {
+        var pTag = pill.getAttribute("data-tag");
+        pill.classList.toggle("is-active", pTag === tag || (tag === "" && pTag === "all"));
+      });
+      if (titleEl) {
+        titleEl.textContent = (tag === "all" || tag === "") ? "Tous les articles" : tag;
       }
+      if (countEl) {
+        countEl.textContent = visible + (visible < 2 ? " article" : " articles");
+      }
+      if (updateUrl && window.history && window.history.replaceState) {
+        var nextUrl = (tag === "all" || tag === "") ? window.location.pathname : window.location.pathname + "?tag=" + encodeURIComponent(tag);
+        window.history.replaceState(null, "", nextUrl);
+      }
+    }
+
+    pills.forEach(function(pill) {
+      pill.addEventListener("click", function(e) {
+        e.preventDefault();
+        applyFilter(pill.getAttribute("data-tag"), true);
+      });
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var initialTag = params.get("tag");
+    if (initialTag && initialTag !== "all") {
+      applyFilter(initialTag, false);
     }
   })();
 </script>

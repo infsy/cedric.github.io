@@ -3,7 +3,7 @@ lang: fr
 permalink: /ai-impact-on-brain
 layout: post
 title: Les effets non désirés de l'IA
-seo_title: "Les effets cognitifs inattendus de l'IA générative"
+seo_title: "Effets cognitifs inattendus de l'IA générative"
 description: "Une dépendance excessive à l'IA générative risque d'affaiblir notre mémoire et notre esprit critique en réduisant l'effort intellectuel quotidien."
 date: 2026-04-12 20:00:00 -0500
 author: cedric

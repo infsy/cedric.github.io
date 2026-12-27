@@ -75,7 +75,7 @@ The operational unit should therefore be neither the CVE nor the ticket. It shou
 
 ## Close the execution loop
 
-![Post-Mythos cybersecurity execution model: closed loop, automation mechanics, federated architecture and measurable outcomes](/images/articles/cybersecurity-after-mythos-execution-model-en.svg)
+![Post-Mythos cybersecurity execution model: closed loop, automation mechanics, federated architecture and measurable outcomes](/images/articles/cybersecurity-after-mythos-execution-model-en.svg){: width="1600" height="1120" loading="lazy" decoding="async"}
 
 *Figure 2 — A federated execution model combines a six-step operating loop, three automation levels, a common trust contract and four measurable outcomes.*
 

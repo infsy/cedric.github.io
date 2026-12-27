@@ -9,7 +9,10 @@
   {% if postsCovered < postCount %}
   <div class="pagination">
     {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}" class="load-more-posts button button--primary">{{ t.load_more | default: "Load More" }}</a>
+      {% assign next_url = paginator.next_page_path | replace: 'index.html', '' %}
+      {% assign next_last = next_url | slice: -1 %}
+      {% unless next_last == '/' %}{% assign next_url = next_url | append: '/' %}{% endunless %}
+      <a href="{{ next_url | relative_url }}" class="load-more-posts button button--primary">{{ t.load_more | default: "Load More" }}</a>
     {% endif %}
   </div>
   {% endif %}

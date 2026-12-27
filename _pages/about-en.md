@@ -6,6 +6,8 @@ seo_title: "About Cédric Thibault – Cloud Security & GenAI"
 description: "Cédric Thibault is a Partner in Cybersecurity and Cloud Security at KPMG Canada in Quebec City, with over 30 years of experience in IT, Cloud and GenAI."
 permalink: /about/
 image: '/images/headshot.jpg'
+image_width: 800
+image_height: 650
 image_alt: 'Portrait of Cédric Thibault, cybersecurity and cloud security specialist'
 image_caption: 'Personal photo'
 ---

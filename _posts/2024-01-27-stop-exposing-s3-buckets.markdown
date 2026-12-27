@@ -44,13 +44,13 @@ Le problème du Block Public Access, c’est que n’importe quel administrateur
   }
 ```
 Cette SCP sera appliquée sur l’ensemble des OU de l’organisation à l’exception d’une OU dédiée pour les comptes exposants des ressources publiques.
-![Configuration S3 Block Public Access au niveau AWS Organizations](/images/bloc-public-access-organization.jpg)
+![Configuration S3 Block Public Access au niveau AWS Organizations](/images/bloc-public-access-organization.jpg){: width="551" height="441" loading="lazy" decoding="async"}
 Les comptes n’héritant pas de cette SCP pourront alors exposer des buckets publics tandis que les buckets privés dans ces même comptes pourront eux bénéficier du paramètre Block Public Access au niveau du bucket en soi.
 
 ## Mettre en place un Shérif en ville
 * * *
 En théorie, avec cette SCP vous venez réduire considérablement le risque car seul les comptes devant exposer des buckets publics seront autorisés à le faire. Ceci dit, le risque que dans ces quelques comptes une erreur expose un bucket contenant des données confidentielles existe encore. Pour cela, il est intéressant de venir contrôler que les buckets exposés publics sont bien ceux qui ont été identifiés comme contenant des données qui sont elles même publiques. Pour cela, les tags vont être utiles. En effet, dans un modèle DevOps agile, la sécurité vient en partie être assumée par les développeurs qui créent leurs infrastructures. Par conséquent, si un développeur veut exposer un bucket public, on veut auparavant s’assurer qu’il est conscient de ce qu’il fait en lui demandant de définir un tag “public” sur le bucket. En lui demandant cette étape supplémentaire, on vient supprimer tout risque de mauvaise compréhension de la part du développeur exposant son bucket sans se rendre compte du risque.
-![Architecture d'automatisation pour bloquer l'accès public S3 sur AWS](/images/bloc-public-access-automation.jpg)
+![Architecture d'automatisation pour bloquer l'accès public S3 sur AWS](/images/bloc-public-access-automation.jpg){: width="661" height="271" loading="lazy" decoding="async"}
 
 Associé au tag, c’est une Lambda qui va vérifier suite à chaque changement sur un bucket S3 (via EventBridge) le statut d’exposition du bucket et le comparer au tag associé (ou non) à ce bucket. Dans notre exemple, nous utilisons un tag dont la clé est “protectyourcloud:classification-securite-donnees” et la valeur doit être à “public” pour permettre au bucket de rester public.
 ```

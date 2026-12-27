@@ -3,7 +3,7 @@ lang: en
 permalink: /aws-gestion-access-keys
 layout: post
 title: Securing Your AWS Access Keys
-description: AWS Access Keys are very convenient for command-line connection. They are also dangerous if misused.
+description: "AWS Access Keys make CLI connections convenient, but leaked static keys cause major breaches. Learn how to secure or replace them safely."
 date: 2025-04-01 08:15:35 -0500
 author: cedric
 image: '/images/covers/aws-access-keys.jpeg'

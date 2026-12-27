@@ -7,7 +7,7 @@
       <div class="subscribe">
         <div class="subscribe__inner">
           <div class="subscribe__content">
-            <h3 class="subscribe__title">{{ t.mailchimp_title | default: site.data.settings.mailchimp.mailchimp__title | escape }}</h3>
+            <h2 class="subscribe__title">{{ t.mailchimp_title | default: site.data.settings.mailchimp.mailchimp__title | escape }}</h2>
             <p class="subscribe__description">{{ t.mailchimp_desc | default: site.data.settings.mailchimp.mailchimp__description | escape }}</p>
           </div>
           {% assign mc_url = site.data.settings.mailchimp.mailchimp__identifier %}

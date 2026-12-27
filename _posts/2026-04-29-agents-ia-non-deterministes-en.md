@@ -3,7 +3,7 @@ lang: en
 permalink: /agents-ia-non-deterministes
 layout: post
 title: "The Non-Deterministic Nature of AI Agents: Why Best Practices Are No Longer Optional"
-seo_title: "Non-Deterministic AI Agents: Security Best Practices"
+seo_title: "Securing Non-Deterministic AI Agents in Prod"
 description: "Why AI agents are unpredictable by design, what the PocketOS incident teaches us, and why a deterministic script remains the best tool for critical operations."
 date: 2026-04-29 06:00:00 -0500
 author: cedric

@@ -3,6 +3,7 @@ lang: en
 permalink: /owasp-menaces-agents-ia
 layout: post
 title: "The New Threats of AI Agents: Beyond Prompt Injection"
+seo_title: "OWASP AI Agent Threats: Beyond Prompt Injection"
 description: "Autonomous AI agents drastically expand the attack surface. Discover agentic AI vulnerabilities and how to protect against them."
 date: 2026-05-02 14:12:52 -0500
 author: cedric

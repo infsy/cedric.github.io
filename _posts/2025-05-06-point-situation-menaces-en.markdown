@@ -3,6 +3,7 @@ lang: en
 permalink: /point-situation-menaces
 layout: post
 title: 2025 Status Report on Cloud Threats and Strategies
+seo_title: "2025 Cloud Threats and Security Strategies"
 description: As the year is well underway, let's take stock of the specific threats to the Cloud and recommended strategies.
 date: 2025-05-06 08:15:35 -0500
 author: cedric

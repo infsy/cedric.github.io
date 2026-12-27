@@ -3,6 +3,7 @@ lang: fr
 layout: post
 permalink: /the-best-model-will-not-save-your-ai-initiative
 title: Le meilleur modèle ne sauvera pas votre initiative IA
+seo_title: "Le meilleur LLM ne sauvera pas votre projet IA"
 description: "Les modèles frontières comptent encore, mais la réussite d'un projet IA dépend surtout de l'AI Engineering, de l'intégration et de la gouvernance."
 author: cedric
 date: 2026-06-24 14:44:39 -0400

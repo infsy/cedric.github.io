@@ -52,4 +52,4 @@ ParameterValue=arn:aws:events:ca-central-1:YOURACCOUNTID:event-bus/scp-errors-ev
 ***
 You now have 2 options in CloudWatch. You can either monitor your logs directly by checking the Log Group ```/aws/events/scp-error-events``` or create a dashboard using the Log Group.
 
-![CloudWatch dashboard tracking AWS SCP denials and errors](/images/dashboardCloudwatch.png)
+![CloudWatch dashboard tracking AWS SCP denials and errors](/images/dashboardCloudwatch.png){: width="1200" height="574" loading="lazy" decoding="async"}

@@ -25,6 +25,7 @@ exclude_from_localization:
   - "favicon-16x16.png"
   - "favicon-32x32.png"
   - "favicon-48x48.png"
+  - "apple-touch-icon.png"
 
 #-------------------------------
 # Build Settings
@@ -35,7 +36,7 @@ plugins:
   - jekyll-polyglot
 
 paginate: 6
-paginate_path: "/page/:num"
+paginate_path: "/page/:num/"
 
 exclude:
   - docs/

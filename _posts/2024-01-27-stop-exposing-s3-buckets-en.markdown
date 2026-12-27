@@ -43,12 +43,12 @@ The problem with the “Block Public Access” setting is that any administrator
   }
 ```
 This SCP will be applied to all organizational units within the organization, with the exception of a dedicated organizational unit for exhibitor accounts for public resources.
-![AWS Organizations S3 Block Public Access configuration](/images/bloc-public-access-organization.jpg)
+![AWS Organizations S3 Block Public Access configuration](/images/bloc-public-access-organization.jpg){: width="551" height="441" loading="lazy" decoding="async"}
 Les comptes n’héritant pas de cette SCP pourront alors exposer des buckets publics tandis que les buckets privés dans ces même comptes pourront eux bénéficier du paramètre Block Public Access au niveau du bucket en soi.
 ## Appoint a sheriff in town
 ***
 In theory, this SCP significantly reduces risk because only accounts authorized to expose public buckets will be allowed to do so. That said, there is still a risk that an error in one of these accounts could expose a bucket containing confidential data. To address this, it’s important to verify that the publicly exposed buckets are indeed those identified as containing data that is itself public. Tags will be useful for this purpose. In an agile DevOps model, security is partly the responsibility of the developers who build their own infrastructure. Consequently, if a developer wants to make a bucket public, we want to ensure beforehand that they are aware of what they are doing by asking them to set a “public” tag on the bucket. By requiring this additional step, we eliminate any risk of misunderstanding on the part of the developer who might expose their bucket without realizing the risk.
-![Automation architecture to enforce S3 Block Public Access on AWS](/images/bloc-public-access-automation.jpg)
+![Automation architecture to enforce S3 Block Public Access on AWS](/images/bloc-public-access-automation.jpg){: width="661" height="271" loading="lazy" decoding="async"}
 
 Associated with the tag, a Lambda function will check the bucket’s exposure status after every change to an S3 bucket (via EventBridge) and compare it to the tag associated (or not) with that bucket. In our example, we use a tag with the key “protectyourcloud:data-security-classification,” and the value must be set to “public” to allow the bucket to remain public.
 ```

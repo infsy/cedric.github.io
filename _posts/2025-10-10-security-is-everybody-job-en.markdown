@@ -25,13 +25,13 @@ This article explains why total decentralization of security is problematic, ill
 
 ## Why total decentralization is dangerous
 
-#### Diffusion of responsibility
+### Diffusion of responsibility
 When each team thinks security is a collective responsibility, it becomes easy to believe that someone else is taking care of it. Critical decisions — configuration choices, permissions management, fine-grained logging policies (Data events in CloudTrail for example...) — are left pending or applied inconsistently.
 
-#### Cognitive load and specialization
+### Cognitive load and specialization
 Developers and operations teams are not always security experts. Their attention is primarily focused on feature delivery and availability. Asking them to carry both functional and security responsibilities without support or training increases the risk of costly errors. I am still waiting to see DevOps teams prioritize security tickets in their backlog...
 
-#### Erosion of standards
+### Erosion of standards
 Without a central reference framework, practices diverge: inconsistent `IAM` policies, different encryption standards, variable logging levels. This fragmentation makes supervision, regulatory compliance, and incident analysis difficult at the organizational level.
 
 ## Concrete examples of consequences

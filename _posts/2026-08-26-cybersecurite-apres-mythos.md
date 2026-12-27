@@ -62,7 +62,7 @@ Un correctif est un artefact. La remédiation est un changement d’état vérif
 
 ## Fermer la boucle d’exécution
 
-![Modèle d’exécution cyber post-Mythos : cycle fermé, mécanique d’automatisation, architecture fédérée et mesures](/images/articles/cybersecurity-after-mythos-execution-model-fr.svg)
+![Modèle d’exécution cyber post-Mythos : cycle fermé, mécanique d’automatisation, architecture fédérée et mesures](/images/articles/cybersecurity-after-mythos-execution-model-fr.svg){: width="1600" height="1120" loading="lazy" decoding="async"}
 
 *Figure 2 — Un modèle d’exécution qui relie le cycle opérationnel, trois mécanismes d’automatisation, une architecture fédérée et les résultats à mesurer.*
 

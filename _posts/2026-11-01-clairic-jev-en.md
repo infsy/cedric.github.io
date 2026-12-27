@@ -3,6 +3,7 @@ lang: en
 layout: post
 permalink: /clairic-jev-structured-data-better-decisions
 title: "Clairic and Jev: structured data for better decisions"
+seo_title: "Clairic & Jev: Structured Data for Decisions"
 page_id: clairic-jev
 description: "Clairic extracts data, Jev evaluates choices: a practical vulnerability management workflow and the conditions for more predictable automation."
 author: cedric

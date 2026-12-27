@@ -3,6 +3,7 @@ lang: fr
 permalink: /introduction-security-aws
 layout: post
 title: Les bases de la sécurité AWS - guide pour débutant
+seo_title: "Sécurité AWS : guide pratique pour débuter"
 description: La sécurité dans AWS est un sujet qui peut se révéler complexe, et il est parfois utile de commencer par rappeler les bases.
 date: 2025-03-26 21:19:35 +0300
 author: cedric

@@ -20,10 +20,10 @@
             <h2 class="featured__title">{{ t.featured_title | default: "Featured stories" }}</h2>
             <ul class="slider-controls list-reset" id="customize-controls" aria-label="Slider Navigation" tabindex="0">
               <li class="prev" data-controls="prev" aria-controls="customize" tabindex="-1">
-                <i class="ion ion-ios-arrow-round-back"></i>
+                {% include icon.html name='arrow-back' %}
               </li>
               <li class="next" data-controls="next" aria-controls="customize" tabindex="-1">
-                <i class="ion ion-ios-arrow-round-forward"></i>
+                {% include icon.html name='arrow-forward' %}
               </li>
             </ul>
           </div>

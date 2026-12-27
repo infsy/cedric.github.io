@@ -3,6 +3,7 @@ lang: fr
 layout: post
 permalink: /clairic-jev-structurer-donnees-mieux-decider
 title: "Clairic et Jev : structurer les données pour mieux décider"
+seo_title: "Clairic et Jev : données structurées et décision"
 page_id: clairic-jev
 description: "Clairic extrait les données, Jev évalue les choix : un workflow concret de gestion des vulnérabilités et les conditions d’une automatisation plus prévisible."
 author: cedric

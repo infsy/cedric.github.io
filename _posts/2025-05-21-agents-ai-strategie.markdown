@@ -3,6 +3,7 @@ lang: fr
 permalink: /agents-ai-strategie
 layout: post
 title: Les bonnes stratégies pour implanter les Agents IA
+seo_title: "Stratégies pour implanter vos agents IA"
 description: L'internet est bouillant de nouvelles relatives aux agents IA. Mais comment les implanter avec succès et pourquoi ?
 date: 2025-05-21 08:15:35 -0500
 author: cedric

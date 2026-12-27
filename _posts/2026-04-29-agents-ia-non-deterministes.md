@@ -3,7 +3,7 @@ lang: fr
 permalink: /agents-ia-non-deterministes
 layout: post
 title: "La nature non-déterministe des agents IA : pourquoi les bonnes pratiques sont impératives"
-seo_title: "Agents IA non déterministes : bonnes pratiques sécurité"
+seo_title: "Agents IA non déterministes : sécuriser en prod"
 description: "Pourquoi les agents IA sont imprévisibles par nature, ce que l'incident PocketOS révèle, et quand un script déterministe reste préférable."
 date: 2026-04-29 06:00:00 -0500
 author: cedric

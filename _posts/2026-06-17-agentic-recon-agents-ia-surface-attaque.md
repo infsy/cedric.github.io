@@ -3,7 +3,7 @@ lang: fr
 layout: post
 permalink: /attack-surface
 title: "Agentic recon : quand les agents IA deviennent une surface d’attaque découvrable"
-seo_title: "Agentic recon : surface d'attaque des agents IA exposés"
+seo_title: "Agentic recon : surface d'attaque des agents IA"
 description: "Les agents IA exposés sont des applications outillées découvrables sur Internet. Voici comment l'agentic recon cartographie et exploite leurs accès."
 author: cedric
 date: 2026-06-17 09:27:35 +0300

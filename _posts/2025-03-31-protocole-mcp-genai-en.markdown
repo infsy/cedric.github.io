@@ -22,7 +22,7 @@ In the constantly evolving technological landscape of artificial intelligence, a
 Its fundamental principle rests on the capacity for dynamic contextualization: the model becomes capable of understanding not only the raw data transmitted to it, but also the complex environment in which this data fits.
 This approach significantly reduces interpretation errors and the famous "hallucinations" to which AI models are prone.
 But above all, this also allows GenAI models to no longer just provide information, but also to **INTERACT** with systems. This is what we call AI agents, or agentic AI. **In other words, MCP transforms AI models from simple observers into actors capable of influencing and modifying their environment.**
-![Model Context Protocol (MCP) architecture diagram](/images/articles/mcp-diagram.jpg "source: https://www.digidop.com/fr/blog/mcp-revolution-ia")
+![Model Context Protocol (MCP) architecture diagram](/images/articles/mcp-diagram.jpg "source: https://www.digidop.com/fr/blog/mcp-revolution-ia"){: width="1200" height="633" loading="lazy" decoding="async"}
 
 ## Technical Operation: AI Becomes an Actor
 

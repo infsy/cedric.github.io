@@ -3,7 +3,7 @@ lang: en
 permalink: /organize-aws
 layout: post
 title: Organizing your landing zone
-description: Setting up a landing zone is a prerequisite for the secure evolution of your cloud consumption.
+description: "Setting up an AWS landing zone with AWS Organizations and SCPs prepares your cloud environment to grow securely without losing control."
 date: 2025-01-10 12:27:35 +0300
 author: cedric
 image: '/images/landing-zone.jpg'

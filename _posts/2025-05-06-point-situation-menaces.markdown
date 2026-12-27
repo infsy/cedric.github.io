@@ -3,6 +3,7 @@ lang: fr
 permalink: /point-situation-menaces
 layout: post
 title: Point de situation 2025 sur les menaces et stratégies Cloud
+seo_title: "Menaces et stratégies Cloud : bilan 2025"
 description: Alors que l'année est bien avancée, faisons un point de situation sur les menaces propres au Cloud et les stratégies recommandées.
 date: 2025-05-06 08:15:35 -0500
 author: cedric

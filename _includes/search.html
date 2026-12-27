@@ -5,8 +5,8 @@
 <div class="search">
   <div class="search__box">
     <div class="search__group">
-      <div class="search__close" role="button" tabindex="0" aria-label="Close">
-        <i class="ion ion-md-close"></i>
+      <div class="search__close" role="button" tabindex="0" aria-label="{% if active_lang == 'fr' %}Fermer{% else %}Close{% endif %}">
+        {% include icon.html name='close' %}
       </div>
       <label for="js-search-input" class="screen-reader-text">{{ t.search_label | default: "Search for Blog" }}</label>
       <input type="text" id="js-search-input" class="search__text" autocomplete="off" placeholder="{{ t.search_placeholder | default: 'Type to search...' | escape }}">
@@ -15,18 +15,18 @@
     <div class="search-suggestion">
 
       <div class="search-recent">
-        <h3 class="search-suggestion__title">{{ t.recent_content | default: "Recent content" }}</h3>
+        <p class="search-suggestion__title">{{ t.recent_content | default: "Recent content" }}</p>
         <div class="search-recent__inner">
           {% for post in lang_posts_search limit:4 %}
           <div class="search-recent__item">
             {% if post.image %}
-              <a class="search-recent__image" href="{{ post.url | prepend: site.baseurl | escape }}"><img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async" width="120" height="80"></a>
+              <a class="search-recent__image" href="{{ post.url | prepend: site.baseurl | escape }}"><img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async" width="120" height="68"></a>
             {% endif %}
             <div class="search-recent__content">
               <div class="search-recent__meta">
-                <time class="search-recent__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+                <time class="search-recent__date" datetime="{{ post.date | date_to_xmlschema }}">{% include format-date.html date=post.date lang=active_lang %}</time>
               </div>
-              <h4 class="search-recent__title"><a href="{{ post.url | prepend: site.baseurl | escape }}">{{ post.title | escape }}</a></h4>
+              <div class="search-recent__title"><a href="{{ post.url | prepend: site.baseurl | escape }}">{{ post.title | escape }}</a></div>
             </div>
           </div>
           {% endfor %}
@@ -35,7 +35,7 @@
 
       {% if site.tags.size >= 1 %}
       <div class="search-tags">
-        <h3 class="search-suggestion__title">{{ t.popular_topics | default: "Popular topics" }}</h3>
+        <p class="search-suggestion__title">{{ t.popular_topics | default: "Popular topics" }}</p>
         {% capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
         {% assign tag_words = site_tags | split:',' | sort %}
         <div class="search-tags__inner">

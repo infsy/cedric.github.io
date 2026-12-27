@@ -3,6 +3,7 @@ lang: en
 permalink: /Datadog-report-analysis
 layout: post
 title: Analysis of Datadog's 2024 State of Cloud Security Report
+seo_title: "Datadog 2024 Cloud Security Report Analysis"
 description: Datadog is a well-known player in cloud security, and its state of security report is always full of insights.
 date: 2025-03-03 07:32:05 +0300
 author: cedric
@@ -78,7 +79,7 @@ In terms of IAM, as mentioned above, Datadog's recommendations are unsurprising:
    - Use of mechanisms like AWS IAM Identity Center
 
 For MFA, I would also highlight the importance of implementing it for all your access, including your console access!    
-![Datadog report statistics on long-lived cloud credentials](/images/fact-1b-v2.jpg)
+![Datadog report statistics on long-lived cloud credentials](/images/fact-1b-v2.jpg){: width="1200" height="627" loading="lazy" decoding="async"}
     
 ### Monitoring and Detection
 

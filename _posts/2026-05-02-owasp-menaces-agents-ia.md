@@ -3,7 +3,7 @@ lang: fr
 permalink: /owasp-menaces-agents-ia
 layout: post
 title: "Les nouvelles menaces des agents IA : Au-delà du prompt injection"
-seo_title: "Menaces des agents IA (OWASP) : au-delà du prompt injection"
+seo_title: "Agents IA (OWASP) : au-delà du prompt injection"
 description: "Les agents IA autonomes élargissent drastiquement la surface d'attaque. Découvrez les vulnérabilités de l'IA agentique et comment s'en prémunir."
 date: 2026-05-02 14:12:52 -0500
 author: cedric
