@@ -3,7 +3,8 @@ lang: fr
 permalink: /aws-outage
 layout: post
 title: Non le crash AWS ne renforce pas forcément le multi-cloud
-description: Cet article réfute les réactions simplistes à la panne d'AWS (comme le multi-cloud ou le retour au on-prem) et recentre le débat sur la nécessité d'architectures résilientes et hautement découplées.
+seo_title: "Panne AWS : pourquoi le multi-cloud ne suffit pas"
+description: "Cet article démonte les réactions simplistes à la panne AWS (multi-cloud ou retour sur site) et rappelle l'importance d'architectures résilientes."
 date: 2025-10-21 08:15:35 -0500
 author: cedric
 image: '/images/covers/aws-outage.jpeg'

@@ -1,14 +1,18 @@
 ---
 layout: page
 permalink: /404.html
+noindex: true
+sitemap: false
 ---
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% assign t = site.data.i18n[active_lang] %}
 
 <div class="container">
   <div class="row">
     <div class="col col-12">
       <div class="error">
-        <h2 class="error__title">404</h2>
-        <p class="error__text">The requested page could not be found.</p>
+        <h1 class="error__title">404</h1>
+        <p class="error__text">{{ t.not_found_text | default: "The requested page could not be found." }}</p>
       </div>
     </div>
   </div>

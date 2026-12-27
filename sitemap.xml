@@ -1,0 +1,73 @@
+---
+layout: null
+lang-exclusive: [fr]
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {% assign latest_post = site.posts | first %}
+  {% assign site_lastmod = latest_post.date | default: site.time | date_to_xmlschema %}
+  {% comment %} Homepage FR & EN {% endcomment %}
+  <url>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>{{ site_lastmod }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}/" />
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
+  </url>
+  <url>
+    <loc>{{ site.url }}/en/</loc>
+    <lastmod>{{ site_lastmod }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}/" />
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
+  </url>
+
+  {% comment %} Indexable static pages FR & EN {% endcomment %}
+  {% for p in site.pages %}
+    {% if p.sitemap == false or p.noindex == true %}{% continue %}{% endif %}
+    {% assign clean_url = p.url | replace: 'index.html', '' %}
+    {% if clean_url == '/' or clean_url contains '/page/' or clean_url contains '404' or clean_url contains '.xml' or clean_url contains '.json' or clean_url contains '.txt' or clean_url contains '.css' %}{% continue %}{% endif %}
+    {% if p.lang and p.lang != site.default_lang %}{% continue %}{% endif %}
+    {% assign fr_path = p.permalink_lang['fr'] | default: clean_url %}
+    {% assign en_path = p.permalink_lang['en'] | default: clean_url %}
+    <url>
+      <loc>{{ site.url }}{{ fr_path }}</loc>
+      <lastmod>{{ site_lastmod }}</lastmod>
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}{{ fr_path }}" />
+      <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en{{ en_path }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ fr_path }}" />
+    </url>
+    <url>
+      <loc>{{ site.url }}/en{{ en_path }}</loc>
+      <lastmod>{{ site_lastmod }}</lastmod>
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}{{ fr_path }}" />
+      <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en{{ en_path }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ fr_path }}" />
+    </url>
+  {% endfor %}
+
+  {% comment %} Blog posts FR & EN {% endcomment %}
+  {% for post in site.posts %}
+    {% if post.sitemap == false or post.noindex == true %}{% continue %}{% endif %}
+    {% assign clean_url = post.url | replace: 'index.html', '' %}
+    {% assign fr_path = post.permalink_lang['fr'] | default: clean_url %}
+    {% assign en_path = post.permalink_lang['en'] | default: clean_url %}
+    {% assign post_lastmod = post.last_modified_at | default: post.date | date_to_xmlschema %}
+    <url>
+      <loc>{{ site.url }}{{ fr_path }}</loc>
+      <lastmod>{{ post_lastmod }}</lastmod>
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}{{ fr_path }}" />
+      <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en{{ en_path }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ fr_path }}" />
+    </url>
+    <url>
+      <loc>{{ site.url }}/en{{ en_path }}</loc>
+      <lastmod>{{ post_lastmod }}</lastmod>
+      <xhtml:link rel="alternate" hreflang="fr" href="{{ site.url }}{{ fr_path }}" />
+      <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/en{{ en_path }}" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ fr_path }}" />
+    </url>
+  {% endfor %}
+</urlset>

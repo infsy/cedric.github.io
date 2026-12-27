@@ -3,11 +3,13 @@ lang: en
 layout: post
 permalink: /amazon-bedrock-why-attackers-target-it-from-compromise
 title: "Amazon Bedrock: why attackers take an interest from the moment of compromise"
-description: "Attempts to reach Bedrock happen very early in an intrusion. What that access really allows, what public incidents establish, and the IAM, SCP and detection controls to verify."
+page_id: amazon-bedrock-compromise
+seo_title: "Amazon Bedrock: Why Attackers Target It Early"
+description: "Attackers probe Amazon Bedrock early during an AWS intrusion. See what access allows, what public incidents show, and which IAM and SCP controls help."
 author: cedric
 date: 2026-11-08 10:12:00 
 tags: [aws, cybersecurity, ai, llmjacking]
-image: '/images/covers/bedrock-llmjacking.png'
+image: '/images/covers/bedrock-llmjacking.jpeg'
 featured:
 ---
 In several recent incidents we investigated at KPMG, we observed attempts to access Amazon Bedrock in the earliest stages of the intrusion, and then repeatedly afterwards. On its own, this observation does not demonstrate that the attackers succeeded in using the models, or that they all pursued the same objective. It does, however, justify examining what Bedrock access is worth to an attacker and comparing those attempts with abuse already documented publicly.

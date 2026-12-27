@@ -3,14 +3,15 @@ lang: en
 layout: post
 permalink: /cryptographic-emergency-post-quantum
 title: "Cryptographic Emergency: Why Last Week's Announcements Concern Everyone"
-description: "NSA, CISA and nine major tech firms call for an immediate post-quantum migration; Anthropic and OpenAI disclose a mathematical weakness in part of classical cryptography. What is established, what remains inferred, and the impact on enterprises and digital asset holders."
+page_id: urgence-cryptographique-post-quantique
+seo_title: "Post-Quantum Cryptographic Emergency Explained"
+description: "NSA, CISA and nine major tech firms accelerate post-quantum migration after classical crypto warnings. What is confirmed and what it means for you."
 author: cedric
 date: 2026-12-07 12:24:55 -0500
 tags: [cryptography, post-quantum, ai, cybersecurity]
 image: '/images/covers/urgence-cryptographique-illustration.jpeg'
 featured:
 ---
-
 Last week’s announcements surrounding post-quantum cryptography are not a narrow compliance exercise reserved for enterprise security teams. They touch the mathematical foundations underlying the confidentiality of Internet traffic, the authentication of digital services, and individuals’ ownership of digital assets.
 
 ## What Last Week’s Announcements Establish — and What Remains Inferred

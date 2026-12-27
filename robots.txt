@@ -1,0 +1,13 @@
+---
+layout: null
+lang-exclusive: [fr]
+sitemap: false
+---
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /en/404.html
+Disallow: /search.json
+Disallow: /en/search.json
+
+Sitemap: https://cedricthibault.cloud/sitemap.xml

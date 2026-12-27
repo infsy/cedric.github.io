@@ -3,16 +3,13 @@ lang: fr
 layout: post
 permalink: /the-best-model-will-not-save-your-ai-initiative
 title: Le meilleur modèle ne sauvera pas votre initiative IA
-description: Les modèles frontières restent importants, mais la réussite des projets IA dépend désormais surtout de l’AI Engineering, de l’intégration opérationnelle et d’une gouvernance efficace.
+description: "Les modèles frontières comptent encore, mais la réussite d'un projet IA dépend surtout de l'AI Engineering, de l'intégration et de la gouvernance."
 author: cedric
 date: 2026-06-24 14:44:39 -0400
 tags: [ia, ai-engineering, gouvernance, llm, open-source]
 image: '/images/covers/frontier-llm.jpg'
 featured:
 ---
-
-# Le meilleur modèle ne sauvera pas votre initiative IA
-
 Pendant deux ans, une grande partie de la conversation sur l’intelligence artificielle s’est résumée à une question : **quel est le meilleur modèle ?**
 
 GPT, Claude, Gemini, Mistral, Llama, DeepSeek, GLM, Gemma : les comparaisons se sont multipliées, alimentées par les benchmarks, les démonstrations spectaculaires et les annonces de modèles toujours plus performants. Cette course n’est pas terminée. Les modèles frontières continuent de repousser les limites du raisonnement, du code, de la multimodalité et de l’agentique.

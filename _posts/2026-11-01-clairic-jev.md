@@ -3,6 +3,7 @@ lang: fr
 layout: post
 permalink: /clairic-jev-structurer-donnees-mieux-decider
 title: "Clairic et Jev : structurer les données pour mieux décider"
+page_id: clairic-jev
 description: "Clairic extrait les données, Jev évalue les choix : un workflow concret de gestion des vulnérabilités et les conditions d’une automatisation plus prévisible."
 author: cedric
 date: 2026-10-28 17:11:11 -0400
@@ -10,8 +11,7 @@ tags: [ia, cybersecurity, automation, system-one]
 image: '/images/covers/clairic-jev-blog.jpeg'
 featured:
 ---
-
-# Automatisation en cybersécurité : combiner Clairic et Jev pour structurer les données et les décisions
+## Automatisation en cybersécurité : combiner Clairic et Jev pour structurer les données et les décisions
 
 Les divulgations de vulnérabilités *zero-day* d’octobre mobilisent l’attention des équipes de cybersécurité, avec des urgences bien réelles. Dans cette actualité, une annonce de Cloudflare mérite aussi qu’on s’y attarde : la mise à disposition de **Clairic**, un modèle « System One » spécialisé dans l’extraction structurée de données. 
 

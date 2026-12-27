@@ -3,11 +3,13 @@ lang: fr
 layout: post
 permalink: /amazon-bedrock-attaquants-des-la-compromission
 title: "Amazon Bedrock : pourquoi les attaquants s'y intéressent dès la compromission"
-description: "Les tentatives d'accès à Bedrock surviennent très tôt dans une intrusion. Ce que cet accès permet réellement, ce que les incidents publics établissent, et les contrôles IAM, SCP et de détection à vérifier."
+page_id: amazon-bedrock-compromise
+seo_title: "Amazon Bedrock : pourquoi les attaquants le ciblent tôt"
+description: "Les attaquants testent Amazon Bedrock très tôt après une compromission AWS. Voici ce qu'ils recherchent et les contrôles IAM, SCP et détection utiles."
 author: cedric
 date: 2026-11-08 10:12:00
 tags: [aws, cybersecurity, ia, llmjacking]
-image: '/images/covers/bedrock-llmjacking.png'
+image: '/images/covers/bedrock-llmjacking.jpeg'
 featured:
 ---
 Dans plusieurs incidents récents que nous avons investigués chez KPMG, nous avons observé des tentatives d'accès à Amazon Bedrock dès les premières étapes de l'intrusion, puis de manière répétée. Ce constat ne démontre pas, à lui seul, que les attaquants ont réussi à utiliser les modèles ou qu'ils poursuivaient tous le même objectif. 

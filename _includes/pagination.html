@@ -1,6 +1,7 @@
 <!-- begin pagination -->
 <div class="container animate">
   {% assign active_lang = site.active_lang | default: site.default_lang %}
+  {% assign t = site.data.i18n[active_lang] %}
   {% assign lang_posts = site.posts | where: "lang", active_lang %}
   {% assign postCount = lang_posts | size %}
   {% assign currentPage = paginator.page | default: 1 %}
@@ -8,7 +9,7 @@
   {% if postsCovered < postCount %}
   <div class="pagination">
     {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}" class="load-more-posts button button--primary">Load More</a>
+      <a href="{{ paginator.next_page_path | relative_url }}" class="load-more-posts button button--primary">{{ t.load_more | default: "Load More" }}</a>
     {% endif %}
   </div>
   {% endif %}

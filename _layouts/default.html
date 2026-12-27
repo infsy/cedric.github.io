@@ -1,5 +1,8 @@
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% assign t = site.data.i18n[active_lang] %}
+{% if active_lang != site.default_lang %}{% assign lang_prefix = '/' | append: active_lang %}{% else %}{% assign lang_prefix = '' %}{% endif %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ active_lang }}">
 
 {% include head.html %}
 
@@ -12,25 +15,27 @@
   <div class="global-wrap">
 
     {% include header.html %}
-  
+
     <!-- begin content -->
     <main class="content" aria-label="Content">
       {{ content }}
     </main>
     <!-- end content -->
-  
+
     {% include footer.html %}
   </div>
   <!-- end global wrap -->
 
-  <script src="{{ site.baseurl }}/js/scripts.js"></script>
-  <script src="{{ site.baseurl }}/js/common.js"></script>
   <script>
-    var base_url = "",
+    var base_url = "{{ lang_prefix }}",
+      search_json_url = "{{ lang_prefix }}/search.json",
+      search_no_results_text = {{ t.search_no_results | default: "No results found" | jsonify }},
       pagination_next_url = base_url + '/page2',
       pagination_next_page_number = '{{ paginator.next_page }}',
       pagination_available_pages_number = '{{ paginator.total_pages }}';
   </script>
+  <script defer src="{{ site.baseurl }}/js/scripts.js"></script>
+  <script defer src="{{ site.baseurl }}/js/common.js"></script>
 </body>
 
 </html>

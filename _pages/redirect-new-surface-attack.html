@@ -1,0 +1,21 @@
+---
+layout: none
+permalink: /new-surface-attack
+noindex: true
+sitemap: false
+---
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% if active_lang == 'en' %}{% assign target_url = 'https://cedricthibault.cloud/en/attack-surface' %}{% else %}{% assign target_url = 'https://cedricthibault.cloud/attack-surface' %}{% endif %}
+<!DOCTYPE html>
+<html lang="{{ active_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <title>{% if active_lang == 'en' %}Redirecting…{% else %}Redirection…{% endif %}</title>
+  <link rel="canonical" {% static_href %}href="{{ target_url }}"{% endstatic_href %}>
+  <meta http-equiv="refresh" content="0; url={{ target_url }}">
+</head>
+<body>
+  <p>{% if active_lang == 'en' %}This article has moved to{% else %}Cet article a été déplacé vers{% endif %} <a {% static_href %}href="{{ target_url }}"{% endstatic_href %}>{{ target_url }}</a>.</p>
+</body>
+</html>

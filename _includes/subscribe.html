@@ -1,16 +1,14 @@
 {% if site.data.settings.mailchimp.enable == true %}
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% assign t = site.data.i18n[active_lang] %}
 <div class="container">
   <div class="row">
     <div class="col col-12">
       <div class="subscribe">
         <div class="subscribe__inner">
           <div class="subscribe__content">
-            {% if site.data.settings.mailchimp.mailchimp__title %}
-              <h3 class="subscribe__title">{{ site.data.settings.mailchimp.mailchimp__title | escape }}</h3>
-            {% endif %}
-            {% if site.data.settings.mailchimp.mailchimp__description %}
-              <p class="subscribe__description">{{ site.data.settings.mailchimp.mailchimp__description | escape }}</p>
-            {% endif %}
+            <h3 class="subscribe__title">{{ t.mailchimp_title | default: site.data.settings.mailchimp.mailchimp__title | escape }}</h3>
+            <p class="subscribe__description">{{ t.mailchimp_desc | default: site.data.settings.mailchimp.mailchimp__description | escape }}</p>
           </div>
           {% assign mc_url = site.data.settings.mailchimp.mailchimp__identifier %}
           {% if mc_url and mc_url != "" %}
@@ -27,10 +25,10 @@
           <form class="subscribe-form validate"
             action="{{ mc_action | escape }}" method="POST"
             id="membedded-subscribe-form" name="membedded-subscribe-form" target="_blank" novalidate>
-            <label class="screen-reader-text" for="mce-EMAIL">Email address</label>
-            <input class="subscribe-email required email" id="mce-EMAIL" type="text" name="EMAIL"
-              placeholder="{% if site.data.settings.mailchimp.mailchimp__input__text %}{{ site.data.settings.mailchimp.mailchimp__input__text | escape }}{% else %}Email address{% endif %}">
-            <button class="button button--primary subscribe-button" id="membedded-subscribe" type="submit" name="subscribe">{{ site.data.settings.mailchimp.mailchimp__button__text | escape }}</button>
+            <label class="screen-reader-text" for="mce-EMAIL">{{ t.mailchimp_label | default: "Email address" }}</label>
+            <input class="subscribe-email required email" id="mce-EMAIL" type="email" name="EMAIL"
+              placeholder="{{ t.mailchimp_input | default: site.data.settings.mailchimp.mailchimp__input__text | escape }}">
+            <button class="button button--primary subscribe-button" id="membedded-subscribe" type="submit" name="subscribe">{{ t.mailchimp_button | default: site.data.settings.mailchimp.mailchimp__button__text | escape }}</button>
           </form>
         </div>
         <div class="subscribe__bg lazy" data-bg="{{ site.data.settings.mailchimp.mailchimp__background__image | escape }}"></div>
@@ -39,4 +37,3 @@
   </div>
 </div>
 {% endif %}
-

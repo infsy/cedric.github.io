@@ -1,25 +1,26 @@
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% assign t = site.data.i18n[active_lang] %}
+{% assign lang_posts_search = site.posts | where: "lang", active_lang %}
 <!-- begin search -->
 <div class="search">
   <div class="search__box">
     <div class="search__group">
-      <div class="search__close">
+      <div class="search__close" role="button" tabindex="0" aria-label="Close">
         <i class="ion ion-md-close"></i>
       </div>
-      <label for="js-search-input" class="screen-reader-text">Search for Blog</label>
-      <input type="text" id="js-search-input" class="search__text" autocomplete="off" placeholder="Type to search...">
+      <label for="js-search-input" class="screen-reader-text">{{ t.search_label | default: "Search for Blog" }}</label>
+      <input type="text" id="js-search-input" class="search__text" autocomplete="off" placeholder="{{ t.search_placeholder | default: 'Type to search...' | escape }}">
     </div>
     <div class="search-results-list" id="js-results-container"></div>
     <div class="search-suggestion">
 
       <div class="search-recent">
-        <h3 class="search-suggestion__title">Recent content</h3>
+        <h3 class="search-suggestion__title">{{ t.recent_content | default: "Recent content" }}</h3>
         <div class="search-recent__inner">
-          {% assign active_lang = site.active_lang | default: site.default_lang %}
-          {% assign lang_posts_search = site.posts | where: "lang", active_lang %}
           {% for post in lang_posts_search limit:4 %}
           <div class="search-recent__item">
             {% if post.image %}
-              <a class="search-recent__image" href="{{ post.url | prepend: site.baseurl | escape }}"><img class="lazy" data-src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.title | escape }}"></a>
+              <a class="search-recent__image" href="{{ post.url | prepend: site.baseurl | escape }}"><img src="{{ site.baseurl }}{{ post.image | escape }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async" width="120" height="80"></a>
             {% endif %}
             <div class="search-recent__content">
               <div class="search-recent__meta">
@@ -34,13 +35,16 @@
 
       {% if site.tags.size >= 1 %}
       <div class="search-tags">
-        <h3 class="search-suggestion__title">Popular topics</h3>
+        <h3 class="search-suggestion__title">{{ t.popular_topics | default: "Popular topics" }}</h3>
         {% capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
         {% assign tag_words = site_tags | split:',' | sort %}
         <div class="search-tags__inner">
         {% for item in (0..site.tags.size) %}{% unless forloop.last %}
         {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
-          <a href="{{ site.baseurl }}/tags/?tag={{ this_word | cgi_escape }}" class="search-tag">{{ this_word | escape }}</a>
+          {% assign tag_lang_posts = site.tags[this_word] | where: "lang", active_lang %}
+          {% if tag_lang_posts.size > 0 %}
+          <a href="{{ site.baseurl }}/tags/?tag={{ this_word | downcase | url_encode }}" class="search-tag">{{ this_word | escape }}</a>
+          {% endif %}
         {% endunless %}
         {% endfor %}
         </div>

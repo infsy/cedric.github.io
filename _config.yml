@@ -7,7 +7,24 @@ url: "https://cedricthibault.cloud" # the base hostname & protocol for your site
 # Language Settings (Polyglot)
 languages: ["fr", "en"]
 default_lang: "fr"
-exclude_from_localization: ["javascript/", "images/", "css/", "assets/", "_sass/", "js/", "CNAME", "LICENSE", "README.md", "Gemfile", "Gemfile.lock"]
+exclude_from_localization:
+  - "javascript/"
+  - "images/"
+  - "css/"
+  - "assets/"
+  - "_sass/"
+  - "js/"
+  - "CNAME"
+  - "LICENSE"
+  - "README.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "sitemap.xml"
+  - "robots.txt"
+  - "favicon.ico"
+  - "favicon-16x16.png"
+  - "favicon-32x32.png"
+  - "favicon-48x48.png"
 
 #-------------------------------
 # Build Settings
@@ -15,12 +32,21 @@ markdown: kramdown
 permalink: /:title
 plugins:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-polyglot
 
 paginate: 6
 paginate_path: "/page/:num"
 
+exclude:
+  - docs/
+  - .idea/
+  - .DS_Store
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - _posts/brouillon.md
+  - vendor/
 
 #-------------------------------
 # Collections

@@ -43,7 +43,7 @@ blog:
 tag:
   enable: true
   tag__title: Recommended
-  tag__name: Motivation
+  tag__name: cybersecurity
 
 
 #-------------------------------
@@ -68,6 +68,8 @@ footer__menu__settings:
       url: '/'
     - title: 'About'
       url: '/about/'
+    - title: 'Tags'
+      url: '/tags/'
     - title: 'Contact'
       url: '/contact/'
 

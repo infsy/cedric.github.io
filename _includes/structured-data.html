@@ -1,0 +1,183 @@
+{% assign t = site.data.i18n[include.active_lang] %}
+{% assign author_url = site.url | append: include.lang_prefix | append: '/about/' %}
+{% assign home_url = site.url | append: include.lang_prefix | append: '/' %}
+{% assign clean_url = page.url | replace: 'index.html', '' %}
+
+{% if clean_url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.data.settings.title | jsonify }},
+      "description": {{ include.seo_description | jsonify }},
+      "inLanguage": {{ include.active_lang | jsonify }},
+      "publisher": {
+        "@id": "{{ site.url }}/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": "Cédric Thibault",
+      "url": {{ author_url | jsonify }},
+      "image": "{{ site.url }}/images/headshot.jpg",
+      "jobTitle": {{ t.author_job_title | jsonify }},
+      "worksFor": {
+        "@type": "Organization",
+        "name": "KPMG Canada"
+      },
+      "description": {{ t.author_bio | jsonify }},
+      "sameAs": [
+        "https://www.linkedin.com/in/cedricthibault",
+        "https://bsky.app/profile/protectyourit.bsky.social"
+      ]
+    }
+  ]
+}
+</script>
+{% elsif page.layout == 'post' %}
+{% assign word_count = page.content | strip_html | number_of_words %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ include.canonical_url }}#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ include.canonical_url | jsonify }}
+      },
+      "headline": {{ page.title | jsonify }},
+      "description": {{ include.seo_description | jsonify }},
+      "image": [{{ include.og_image_url | jsonify }}],
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "inLanguage": {{ include.active_lang | jsonify }},
+      "wordCount": {{ word_count }},
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+      "author": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "Cédric Thibault",
+        "url": {{ author_url | jsonify }},
+        "sameAs": [
+          "https://www.linkedin.com/in/cedricthibault",
+          "https://bsky.app/profile/protectyourit.bsky.social"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ site.data.settings.title | jsonify }},
+        "url": {{ site.url | jsonify }},
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{ site.url }}/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ t.home | jsonify }},
+          "item": {{ home_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | jsonify }},
+          "item": {{ include.canonical_url | jsonify }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% elsif clean_url == '/about/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "url": {{ include.canonical_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "inLanguage": {{ include.active_lang | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "Cédric Thibault",
+        "url": {{ author_url | jsonify }},
+        "image": "{{ site.url }}/images/headshot.jpg",
+        "jobTitle": {{ t.author_job_title | jsonify }},
+        "worksFor": {
+          "@type": "Organization",
+          "name": "KPMG Canada"
+        },
+        "description": {{ include.seo_description | jsonify }},
+        "sameAs": [
+          "https://www.linkedin.com/in/cedricthibault",
+          "https://bsky.app/profile/protectyourit.bsky.social"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ t.home | jsonify }},
+          "item": {{ home_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | jsonify }},
+          "item": {{ include.canonical_url | jsonify }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "{% if clean_url == '/contact/' %}ContactPage{% elsif clean_url == '/tags/' or clean_url == '/authors/' %}CollectionPage{% else %}WebPage{% endif %}",
+      "url": {{ include.canonical_url | jsonify }},
+      "name": {{ include.seo_title | jsonify }},
+      "description": {{ include.seo_description | jsonify }},
+      "inLanguage": {{ include.active_lang | jsonify }}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ t.home | jsonify }},
+          "item": {{ home_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: t.blog_title | jsonify }},
+          "item": {{ include.canonical_url | jsonify }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}

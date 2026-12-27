@@ -1,5 +1,15 @@
+{% assign active_lang = site.active_lang | default: site.default_lang %}
+{% assign t = site.data.i18n[active_lang] %}
+{% assign clean_url = page.url | replace: 'index.html', '' %}
+{% assign fr_switch_path = page.permalink_lang['fr'] | default: clean_url %}
+{% assign en_switch_path = page.permalink_lang['en'] | default: clean_url %}
+{% if clean_url contains '404' %}
+  {% assign fr_switch_path = '/' %}
+  {% assign en_switch_path = '/' %}
+{% endif %}
+
 <!-- begin header -->
-<header class="header{% if page.url == '/' %} header--dark{% endif %}">
+<header class="header{% if clean_url == '/' %} header--dark{% endif %}">
   <div class="container">
     <div class="row">
       <div class="header__inner col col-12">
@@ -18,38 +28,39 @@
           <div></div>
         </div>
 
-        <nav class="main-nav" aria-label="Main menu">
+        <nav class="main-nav" aria-label="{% if active_lang == 'fr' %}Navigation principale{% else %}Main menu{% endif %}">
           <div class="main-nav__box">
             <ul class="nav__list list-reset">
 
-            {% assign active_lang = site.active_lang | default: site.default_lang %}
             {% assign menu = site.data.settings.menu__settings[active_lang].menu__items | default: site.data.settings.menu__settings.menu__items %}
 
             {% for item in menu %}
+              {% assign item_key = item.title | downcase %}
               {% if item.submenu %}
               <li class="nav__item dropdown">
-                <span class="nav__link dropdown-toggle">{{ site.data.i18n[active_lang][item.title] | default: item.title | escape }} <i class="ion ion-ios-arrow-down arrow-down"></i></span>
+                <span class="nav__link dropdown-toggle">{{ t[item_key] | default: item.title | escape }} <i class="ion ion-ios-arrow-down arrow-down"></i></span>
                 <div class="dropdown-menu">
                 {% for submenu-item in item.submenu %}
+                {% assign sub_key = submenu-item.title | downcase %}
                 <div>
-                  <a href="{{ site.baseurl }}{{ submenu-item.url }}" class="nav__link{% if page.url == submenu-item.url %} active-link{% endif %}">{{ site.data.i18n[active_lang][submenu-item.title] | default: submenu-item.title | escape }}</a>
+                  <a href="{{ site.baseurl }}{{ submenu-item.url }}" class="nav__link{% if clean_url == submenu-item.url %} active-link{% endif %}">{{ t[sub_key] | default: submenu-item.title | escape }}</a>
                 </div>
                 {% endfor %}
                 </div>
               </li>
               {% else %}
               <li class="nav__item">
-                <a href="{{ site.baseurl }}{{ item.url }}" class="nav__link{% if page.url == item.url %} active-link{% endif %}">{{ site.data.i18n[active_lang][item.title] | default: item.title | escape }}</a>
+                <a href="{{ site.baseurl }}{{ item.url }}" class="nav__link{% if clean_url == item.url %} active-link{% endif %}">{{ t[item_key] | default: item.title | escape }}</a>
               </li>
               {% endif %}
             {% endfor %}
-            
+
             <!-- Language Switcher -->
             <li class="nav__item lang-switcher">
-              {% if site.active_lang == 'fr' %}
-                <a {% static_href %}href="/en/"{% endstatic_href %} class="nav__link">🇬🇧 EN</a>
+              {% if active_lang == 'fr' %}
+                <a {% static_href %}href="/en{{ en_switch_path }}"{% endstatic_href %} hreflang="en" lang="en" aria-label="{{ t.switch_lang_aria | escape }}" class="nav__link">🇬🇧 EN</a>
               {% else %}
-                <a {% static_href %}href="/"{% endstatic_href %} class="nav__link">🇫🇷 FR</a>
+                <a {% static_href %}href="{{ fr_switch_path }}"{% endstatic_href %} hreflang="fr" lang="fr" aria-label="{{ t.switch_lang_aria | escape }}" class="nav__link">🇫🇷 FR</a>
               {% endif %}
             </li>
 
@@ -57,7 +68,7 @@
           </div>
 
           <div class="nav-button">
-            <i class="nav__icon icon__search ion ion-md-search"></i>
+            <i class="nav__icon icon__search ion ion-md-search" role="button" tabindex="0" aria-label="{{ t.search | escape }}"></i>
           </div>
         </nav>
 

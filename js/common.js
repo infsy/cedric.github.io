@@ -81,9 +81,9 @@ document.addEventListener("DOMContentLoaded", function() {
   SimpleJekyllSearch({
     searchInput: document.getElementById("js-search-input"),
     resultsContainer: document.getElementById("js-results-container"),
-    json: "/search.json",
-    searchResultTemplate: '<a class="search-results__item col col-6 col-m-12" href="{url}"><div class="search-results__image"><img src="{image}" alt="{title}"></div> <div class="search-results__title">{title}</div></a>',
-    noResultsText: '<h3 class="col no-results">No results found</h3>'
+    json: typeof search_json_url !== "undefined" ? search_json_url : "/search.json",
+    searchResultTemplate: '<a class="search-results__item col col-6 col-m-12" href="{url}"><div class="search-results__image"><img src="{image}" alt="{title}" loading="lazy"></div> <div class="search-results__title">{title}</div></a>',
+    noResultsText: '<h3 class="col no-results">' + (typeof search_no_results_text !== "undefined" ? search_no_results_text : 'No results found') + '</h3>'
   });
 
 

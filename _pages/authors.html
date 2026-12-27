@@ -1,8 +1,11 @@
 ---
 lang: fr
 layout: default
-title: Our Authors
+title: Auteurs
+seo_title: "Auteurs du blogue Sécurité Cloud et GenAI"
+description: "Découvrez l'auteur du blogue ProtectYourIT : Cédric Thibault, spécialiste en cybersécurité, sécurité AWS et agents IA basé à Québec."
 permalink: /authors/
+image: '/images/headshot.jpg'
 ---
 
 <!-- begin authors -->
@@ -15,16 +18,17 @@ permalink: /authors/
   <div class="authors__inner animate">
     <div class="container">
       <div class="row">
+        {% assign lang_posts = site.posts | where: "lang", "fr" %}
         {% for author in site.authors %}
-        {% assign post_count = site.posts | where:"author", author.username %}
+        {% assign post_count = lang_posts | where: "author", author.username %}
         <div class="col col-4 col-d-6 col-t-12">
           <div class="authors__info">
-            <a class="authors__image" href="{{ author.url | escape }}"><img class="lazy" data-src="{{ author.image | escape }}" alt="{{ author.name | escape }}"></a>
-            <h2 class="authors__name"><a class="authors__link" href="{{ author.url | escape }}">{{ author.name | escape }}</a></h2>
+            <a class="authors__image" href="{{ site.baseurl }}/about/"><img src="{{ author.image | escape }}" alt="{{ author.name | escape }}" loading="lazy" decoding="async" width="120" height="120"></a>
+            <h2 class="authors__name"><a class="authors__link" href="{{ site.baseurl }}/about/">{{ author.name | escape }}</a></h2>
             {% if post_count.size >= 1 %}
-              <div class="authors__posts__count">{{ post_count.size }} {% if post_count.size < 2 %}Post{% else %}Posts{% endif %}</div>
+              <div class="authors__posts__count">{{ post_count.size }} {% if post_count.size < 2 %}article{% else %}articles{% endif %}</div>
             {% endif %}
-            <p class="authors__description">{{ author.content | strip_html | escape }}</p>
+            <p class="authors__description">{{ site.data.i18n.fr.author_bio | escape }}</p>
           </div>
         </div>
         {% endfor %}

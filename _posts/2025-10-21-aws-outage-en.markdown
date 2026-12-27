@@ -3,7 +3,8 @@ lang: en
 permalink: /aws-outage
 layout: post
 title: No, the AWS outage doesn't necessarily strengthen multi-cloud
-description: This article refutes simplistic reactions to the AWS outage (like multi-cloud or the return to on-prem) and refocuses the debate on the need for resilient and highly decoupled architectures.
+seo_title: "AWS Outage: Why Multi-Cloud Isn't the Automatic Answer"
+description: "Why simplistic reactions to an AWS outage (multi-cloud or returning on-prem) miss the point, and why resilient, decoupled architectures matter."
 date: 2025-10-21 08:15:35 -0500
 author: cedric
 image: '/images/covers/aws-outage.jpeg'

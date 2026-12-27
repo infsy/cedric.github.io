@@ -2,15 +2,16 @@
 lang: fr
 layout: post
 permalink: /urgence-cryptographique-post-quantique
-title: "Urgence cryptographique : pourquoi les annonces la dernière semaine concernent tout le monde"
-description: "NSA, CISA et neuf grands acteurs tech appellent à accélérer la migration post-quantique ; Anthropic et OpenAI évoquent une faiblesse mathématique dans une partie de la cryptographie classique. Ce qui est établi, ce qui reste supposé, et les impacts pour les entreprises et les détenteurs d’actifs numériques."
+title: "Urgence cryptographique : pourquoi les annonces de la dernière semaine concernent tout le monde"
+page_id: urgence-cryptographique-post-quantique
+seo_title: "Urgence cryptographique : migration post-quantique"
+description: "NSA, CISA et neuf géants tech accélèrent la migration post-quantique après des alertes sur la cryptographie classique. Faits, impacts et actions."
 author: cedric
 date: 2026-12-07 12:24:55 -0500
 tags: [cryptography, post-quantum, ia, cybersecurity]
 image: '/images/covers/urgence-cryptographique-illustration.jpeg'
 featured:
 ---
-
 Les annonces publiées la semaine dernière autour de la cryptographie post-quantique ne relèvent pas d’un simple sujet de conformité réservé aux équipes de sécurité des grandes organisations. Elles touchent les fondations mathématiques sur lesquelles reposent la confidentialité des échanges sur Internet, l’authentification des services numériques et la détention d’actifs numériques par les particuliers.
 
 ## Ce que les annonces établissent et ce que l’on en déduit

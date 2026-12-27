@@ -1,8 +1,11 @@
 ---
 lang: en
 layout: default
-title: Our Authors
+title: Authors
+seo_title: "Authors of the Cloud Security & GenAI Blog"
+description: "Meet the author of ProtectYourIT: Cédric Thibault, cybersecurity, AWS security and AI agents specialist based in Quebec City, Canada."
 permalink: /authors/
+image: '/images/headshot.jpg'
 ---
 
 <!-- begin authors -->
@@ -15,12 +18,13 @@ permalink: /authors/
   <div class="authors__inner animate">
     <div class="container">
       <div class="row">
+        {% assign lang_posts = site.posts | where: "lang", "en" %}
         {% for author in site.authors %}
-        {% assign post_count = site.posts | where:"author", author.username %}
+        {% assign post_count = lang_posts | where: "author", author.username %}
         <div class="col col-4 col-d-6 col-t-12">
           <div class="authors__info">
-            <a class="authors__image" href="{{ author.url | escape }}"><img class="lazy" data-src="{{ author.image | escape }}" alt="{{ author.name | escape }}"></a>
-            <h2 class="authors__name"><a class="authors__link" href="{{ author.url | escape }}">{{ author.name | escape }}</a></h2>
+            <a class="authors__image" href="{{ site.baseurl }}/about/"><img src="{{ author.image | escape }}" alt="{{ author.name | escape }}" loading="lazy" decoding="async" width="120" height="120"></a>
+            <h2 class="authors__name"><a class="authors__link" href="{{ site.baseurl }}/about/">{{ author.name | escape }}</a></h2>
             {% if post_count.size >= 1 %}
               <div class="authors__posts__count">{{ post_count.size }} {% if post_count.size < 2 %}Post{% else %}Posts{% endif %}</div>
             {% endif %}

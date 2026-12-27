@@ -3,16 +3,14 @@ lang: fr
 layout: post
 permalink: /attack-surface
 title: "Agentic recon : quand les agents IA deviennent une surface d’attaque découvrable"
-description: "Les agents IA exposés ne sont plus seulement des chatbots : ce sont des applications connectées, outillées et parfois découvrables depuis Internet. Une nouvelle discipline de reconnaissance offensive émerge pour identifier, cartographier et exploiter leurs capacités."
+seo_title: "Agentic recon : surface d'attaque des agents IA exposés"
+description: "Les agents IA exposés sont des applications outillées découvrables sur Internet. Voici comment l'agentic recon cartographie et exploite leurs accès."
 author: cedric
 date: 2026-06-17 09:27:35 +0300
 tags: [agentic, ia, threat, reconnaissance, attack-surface, mcp, owasp]
 image: '/images/covers/attack-surface.jpeg'
 featured:
 ---
-
-# Agentic recon : quand les agents IA deviennent une surface d’attaque découvrable
-
 La prochaine grande surface d’attaque de l’IA ne sera peut-être pas le modèle lui-même. Elle sera l’ensemble des **agents IA exposés**, mal inventoriés, connectés à des outils d’entreprise, parfois publiés trop largement, et suffisamment prévisibles pour être découverts à grande échelle.
 
 Pendant les deux dernières années, la sécurité de l’IA générative s’est beaucoup concentrée sur la **prompt injection**, les fuites de données et les hallucinations. Ces risques restent importants. Mais l’arrivée des agents IA change la dynamique : un agent n’est pas seulement une interface conversationnelle. C’est une application capable d’observer, de planifier, d’utiliser des outils, d’interroger des sources de connaissance et parfois d’exécuter des actions.

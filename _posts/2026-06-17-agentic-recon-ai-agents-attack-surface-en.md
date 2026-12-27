@@ -3,16 +3,14 @@ lang: en
 layout: post
 permalink: /attack-surface
 title: "Agentic Recon: When AI Agents Become a Discoverable Attack Surface"
-description: "Exposed AI agents are no longer just chatbots: they are connected, tool-enabled applications that can sometimes be discovered from the Internet. A new offensive reconnaissance discipline is emerging to identify, map, and exploit their capabilities."
+seo_title: "Agentic Recon: AI Agents as an Attack Surface"
+description: "Exposed AI agents are connected, tool-enabled applications discoverable online. Learn how agentic recon maps and exploits their capabilities."
 author: cedric
 date: 2026-06-17 09:27:35 +0300
 tags: [agentic, ai, threat, reconnaissance, attack-surface, mcp, owasp]
 image: '/images/covers/attack-surface.jpeg'
 featured:
 ---
-
-# Agentic Recon: When AI Agents Become a Discoverable Attack Surface
-
 The next major AI attack surface may not be the model itself. It may be the growing population of **exposed AI agents**: poorly inventoried, connected to enterprise tools, sometimes published too broadly, and predictable enough to be discovered at scale.
 
 Over the past two years, generative AI security has largely focused on **prompt injection**, data leakage, and hallucinations. These risks still matter. But the arrival of AI agents changes the dynamic: an agent is not just a conversational interface. It is an application capable of observing, planning, using tools, querying knowledge sources, and sometimes executing actions.
