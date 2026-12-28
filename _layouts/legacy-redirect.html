@@ -1,0 +1,13 @@
+{% assign target_url = page.redirect_path | absolute_url %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Article moved | ProtectYourIT</title>
+  <link rel="canonical" {% static_href %}href="{{ target_url | escape }}"{% endstatic_href %}>
+  <meta http-equiv="refresh" content="0; url={{ target_url | escape }}">
+</head>
+<body>
+  <p>This article has moved. <a {% static_href %}href="{{ target_url | escape }}"{% endstatic_href %}>Read the article at its new address.</a></p>
+</body>
+</html>
