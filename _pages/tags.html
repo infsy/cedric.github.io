@@ -63,8 +63,22 @@ image: '/images/110.jpg'
     var pills = document.querySelectorAll(".tags__pill");
     var cards = grid ? grid.querySelectorAll(".grid__post") : [];
 
+    var tagAliases = {
+      "agentai": "agentic",
+      "agenticai": "agentic",
+      "agents": "agentic",
+      "ai": "ia",
+      "sécurité": "security",
+      "securite": "security",
+      "crypto": "cryptography",
+      "responsability model": "responsibility-model"
+    };
+
     function applyFilter(rawTag, updateUrl) {
       var tag = (rawTag || "all").toLowerCase().trim();
+      if (Object.prototype.hasOwnProperty.call(tagAliases, tag)) {
+        tag = tagAliases[tag];
+      }
       var visible = 0;
       cards.forEach(function(card) {
         var tags = card.getAttribute("data-tags") || "";
