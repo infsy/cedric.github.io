@@ -7,6 +7,7 @@ page_id: urgence-cryptographique-post-quantique
 seo_title: "Urgence crypto : migration post-quantique"
 description: "NSA, CISA et neuf géants tech accélèrent la migration post-quantique après des alertes sur la cryptographie classique. Faits, impacts et actions."
 author: cedric
+last_modified_at: 2026-12-28 11:00:00 -0500
 date: 2026-12-07 12:24:55 -0500
 tags: [cryptography, post-quantum, ia, cybersecurity]
 image: '/images/covers/urgence-cryptographique-illustration.jpeg'
@@ -33,6 +34,8 @@ Les répercussions de cette accélération ne s’arrêtent pas aux frontières 
 ## Conclusion : un premier aperçu de l’effet de l’IA générative frontière
 
 Ce qu’il convient surtout de retenir des événements de cette semaine dépasse la seule transition post-quantique. L’élément structurant n’est pas l’arrivée soudaine d’un ordinateur quantique opérationnel, mais la démonstration publique que des modèles d’IA générative frontière sont déjà capables de contribuer à l’identification de faiblesses dans des fondations mathématiques étudiées depuis des décennies ([déclaration conjointe Anthropic / OpenAI](https://www.anthropic.com/news/joint-statement-cryptography)). Ce qui s’est produit cette semaine sur la cryptographie asymétrique classique ne constitue probablement qu’un premier aperçu des transformations que ces modèles vont imposer à la sécurité numérique, en accélérant la cryptanalyse, la recherche de vulnérabilités et la cadence à laquelle des hypothèses de sécurité jugées durables deviennent caduques. Comme le soulignent les [recommandations publiées le 4 décembre 2026 par la Cloud Security Alliance](https://cloudsecurityalliance.org/press-releases/2026/12/04/cybersecurity-community-calls-for-faster-transition-to-post-quantum-cryptography), l’objectif opérationnel ne doit pas être un algorithme isolé, mais la capacité à changer de primitives cryptographiques de manière maîtrisée. Il est donc recommandé d’aborder cette transition non pas comme une mise à jour ponctuelle destinée à remplacer un algorithme par un autre, mais comme l’occasion d’installer une véritable crypto-agilité dans vos architectures — en commençant par tester une migration conforme aux standards sur un premier service critique — afin de pouvoir réagir rapidement lorsque les prochaines générations de modèles frontières raccourciront encore nos délais d’adaptation.
+
+Pour passer en revue les options concrètes de gestion des clés et KMS côté AWS, consultez mon guide sur [le chiffrement des données dans AWS](/aws-chiffrement).
 
 ## Sources
 

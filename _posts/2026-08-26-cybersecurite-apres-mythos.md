@@ -6,6 +6,7 @@ title: "La cybersécurité après Mythos : ce qui compte n’est plus quoi faire
 seo_title: "Cybersécurité après Mythos : repenser l'exécution"
 description: "Les fondamentaux cyber demeurent, mais leur modèle d’exécution doit changer face à l’accélération de la découverte et de l’exploitation automatisées."
 author: cedric
+last_modified_at: 2026-12-28 11:00:00 -0500
 date: 2026-08-26 11:17:36 -0400
 tags: [cybersecurity, ia, automation, agentic, vulnerability-management, ciso]
 image: '/images/covers/cybersecurity-after-mythos.jpeg'
@@ -102,11 +103,13 @@ Tout n’a pas besoin d’un agent. Le modèle combine trois niveaux, et chaque 
 2. **IA d’aide à la décision.** Elle sert à corréler, synthétiser, expliquer le contexte, recommander et exprimer l’incertitude. Sa sortie doit être validée avant de devenir une action lorsque le risque l’exige.
 3. **Agents bornés.** Ils orchestrent plusieurs systèmes lorsque la séquence dépend du contexte, mais avec une portée, des outils, des droits, un budget et des conditions d’arrêt explicites.
 
+Je développe cette frontière entre script déterministe et agent autonome dans [la nature non-déterministe des agents IA](/agents-ia-non-deterministes), et un workflow concret d'évaluation des vulnérabilités dans [Clairic et Jev : structurer les données pour mieux décider](/clairic-jev-structurer-donnees-mieux-decider).
+
 L’« agentique » n’est pas une finalité. Le principe directeur est celui de la **moindre autonomie**, ou *least agency*, en complément du moindre privilège. Le moindre privilège limite ce qu’un agent peut atteindre. La moindre autonomie limite ce qu’il peut décider et faire seul. La frontière n’est pas fixée par l’enthousiasme technologique, mais par trois critères : **impact, réversibilité et confiance**.
 
 L’architecture qui soutient ce modèle doit être fédérée. Le SOC, l’IAM, l’AppSec, le nuage, l’infrastructure et la gestion de l’exposition conservent leurs outils, leurs automatisations, leurs agents et leurs priorités. Ils partagent toutefois un contrat d’architecture commun : objets communs; API et événements versionnés; identité et autorisation des agents; mécanismes d’approbation; évaluations; observabilité et audit. La trace rattache chaque action à l’initiateur humain et/ou au propriétaire métier et conserve toute la chaîne de délégation entre agents.
 
-Cette autonomie introduit ses propres risques : provenance incertaine, injection d’instructions, permissions excessives, sorties non validées, propagation d’erreurs et dépendances compromises. Le [Top 10 d’OWASP pour les applications agentiques](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026) offre un point de départ opérationnel; le [cadre AI RMF du NIST](https://www.nist.gov/itl/ai-risk-management-framework) structure la gouvernance, la mesure, l’évaluation et la gestion du risque lié à l’IA.
+Cette autonomie introduit ses propres risques : provenance incertaine, injection d’instructions, permissions excessives, sorties non validées, propagation d’erreurs et dépendances compromises. Le [Top 10 d’OWASP pour les applications agentiques](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026) offre un point de départ opérationnel; le [cadre AI RMF du NIST](https://www.nist.gov/itl/ai-risk-management-framework) structure la gouvernance, la mesure, l’évaluation et la gestion du risque lié à l’IA. Pour mettre en œuvre ces garde-fous, consultez mes articles sur [les nouvelles menaces OWASP des agents IA](/owasp-menaces-agents-ia) et [les bases d'une architecture agentique sécurisée (Rule of Two)](/agent-rules-of-two).
 
 > **Garde-fous minimaux** — Identité machine distincte; autorisations minimales et temporaires; séparation entre recommandation, action et vérification; journalisation inviolable; évaluations continues; validation des sorties; retour arrière testé; arrêt contrôlé. Aucun agent ne reçoit plus de portée que son scénario ne l’exige.
 

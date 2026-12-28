@@ -6,6 +6,7 @@ title: "Cybersecurity After Mythos: What Matters Now Is Not More Controls, but H
 seo_title: "Cybersecurity After Mythos: Rethinking Execution"
 description: "Cyber fundamentals still hold, but their execution model must change as autonomous discovery and exploitation accelerate."
 author: cedric
+last_modified_at: 2026-12-28 11:00:00 -0500
 date: 2026-08-26 11:17:36 -0400
 tags: [cybersecurity, ai, automation, agentic, vulnerability-management, ciso]
 image: '/images/covers/cybersecurity-after-mythos.jpeg'
@@ -117,6 +118,8 @@ The operating model needs three levels of automation, not an “agentic everywhe
 
 Every step should use the least complex level that is sufficient. A stable API call should not become an open-ended agent task. An uncertain cross-functional investigation should not be forced into a brittle script. Agentic capability is a means, not a maturity score.
 
+I dig into that boundary in [why AI agents are non-deterministic by design](/agents-ia-non-deterministes), and walk through a structured vulnerability workflow in [Clairic and Jev: structured data for better decisions](/clairic-jev-structured-data-better-decisions).
+
 This is where **least agency** complements least privilege. **Least privilege limits what an agent can reach. Least agency limits what it can decide and do on its own.** The autonomy boundary should be set by only three factors: **impact, reversibility and confidence**. Low-impact, reversible, high-confidence actions can run automatically. High-impact, hard-to-reverse or low-confidence actions require tighter review or direct human control.
 
 The architecture should also be federated. Vulnerability management, IAM, the SOC, cloud, AppSec, network and infrastructure teams should retain their specialized tools, automations, agents and priorities. They should not be subordinated to one central agent or one universal queue.
@@ -125,7 +128,7 @@ What they share is a common architecture contract: common objects; versioned API
 
 Federation does not mean every team invents its own trust model. **Federate execution. Standardize trust.**
 
-Agentic execution introduces its own attack paths. Provenance can be lost. Retrieved content can carry prompt injection. Permissions can be excessive. Outputs can pass into tools without validation. One error can propagate across agents, and a compromised dependency can enter a trusted workflow. The [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026) offers a practical taxonomy for these risks, while the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) provides a broader structure for governing, measuring and managing AI risk.
+Agentic execution introduces its own attack paths. Provenance can be lost. Retrieved content can carry prompt injection. Permissions can be excessive. Outputs can pass into tools without validation. One error can propagate across agents, and a compromised dependency can enter a trusted workflow. The [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026) offers a practical taxonomy for these risks, while the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) provides a broader structure for governing, measuring and managing AI risk. For practical guardrails, see my guides on [OWASP AI agent threats beyond prompt injection](/owasp-menaces-agents-ia) and [the Rule of Two for secure agentic architectures](/agent-rules-of-two).
 
 > **Minimum guardrails for bounded cyber agents**  
 > Use machine identities with minimal authorization; separate recommendation, action and verification; validate inputs and outputs; retain provenance and delegation logs; run continuous evaluations; support rollback; and provide a controlled stop mechanism. Autonomy without these controls is not acceleration—it is unmanaged operational risk.

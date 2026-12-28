@@ -7,6 +7,7 @@ page_id: urgence-cryptographique-post-quantique
 seo_title: "Post-Quantum Cryptographic Emergency Explained"
 description: "NSA, CISA and nine major tech firms accelerate post-quantum migration after classical crypto warnings. What is confirmed and what it means for you."
 author: cedric
+last_modified_at: 2026-12-28 11:00:00 -0500
 date: 2026-12-07 12:24:55 -0500
 tags: [cryptography, post-quantum, ai, cybersecurity]
 image: '/images/covers/urgence-cryptographique-illustration.jpeg'
@@ -33,6 +34,8 @@ To date, [Ken Huang’s](https://kenhuangus.substack.com/p/how-twenty-three-larg
 ## Conclusion: A First Glimpse of Frontier Generative AI’s Impact
 
 The overarching takeaway from this week’s events extends beyond post-quantum migration alone. The structural development is not the sudden arrival of a fault-tolerant quantum computer, but public confirmation that frontier generative AI models are already capable of helping uncover weaknesses in mathematical foundations studied for decades ([Anthropic / OpenAI joint statement](https://www.anthropic.com/news/joint-statement-cryptography)). What surfaced this week around classical asymmetric cryptography is likely only an early glimpse of how frontier models will reshape digital security by accelerating cryptanalysis, vulnerability discovery, and the pace at which long-standing security assumptions expire. As emphasized in the [guidance published on December 4, 2026 by the Cloud Security Alliance](https://cloudsecurityalliance.org/press-releases/2026/12/04/cybersecurity-community-calls-for-faster-transition-to-post-quantum-cryptography), the operational goal is not a single replacement algorithm, but the institutional capability to rotate cryptographic primitives safely. Organizations should therefore treat this transition not as a one-off upgrade swapping one algorithm for another, but as an opportunity to establish genuine crypto-agility across their architectures — starting by testing a standards-based migration on a first critical service — so they can adapt rapidly as future generations of frontier models shorten response windows further.
+
+If you're reviewing key management options on AWS today, see my guide on [data encryption in AWS](/aws-chiffrement).
 
 ## Sources
 
