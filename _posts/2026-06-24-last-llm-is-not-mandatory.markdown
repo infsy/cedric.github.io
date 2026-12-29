@@ -6,6 +6,7 @@ title: Le meilleur modèle ne sauvera pas votre initiative IA
 seo_title: "Le meilleur LLM ne sauvera pas votre projet IA"
 description: "Les modèles frontières comptent encore, mais la réussite d'un projet IA dépend surtout de l'AI Engineering, de l'intégration et de la gouvernance."
 author: cedric
+last_modified_at: 2026-12-28 12:00:00 -0500
 date: 2026-06-24 14:44:39 -0400
 tags: [ia, ai-engineering, gouvernance, llm, open-source]
 image: '/images/covers/frontier-llm.jpg'
@@ -95,13 +96,13 @@ Un changement de modèle, de prompt, de pipeline documentaire ou de politique de
 
 Les systèmes IA doivent être observables comme les autres systèmes critiques : latence, coût, taux d’erreur, qualité des réponses, sources utilisées, actions déclenchées, escalades humaines, exceptions et incidents.
 
-L’observabilité est particulièrement importante pour les agents IA, car ils ne se contentent plus de répondre : ils peuvent appeler des outils, modifier des données, initier des workflows ou interagir avec des systèmes tiers.
+L’observabilité est particulièrement importante pour les agents IA, car ils ne se contentent plus de répondre : ils peuvent appeler des outils, modifier des données, initier des workflows ou interagir avec des systèmes tiers (voir aussi [les bonnes stratégies pour implanter les Agents IA](/agents-ai-strategie) et [le modèle d'exécution post-Mythos](/cybersecurity-after-mythos)).
 
 ### 4. Une sécurité adaptée aux LLM
 
 Les risques des applications LLM ne sont pas théoriques. L’[OWASP GenAI Security Project](https://owasp.org/www-project-top-10-for-large-language-model-applications/) documente des familles de risques comme l’injection de prompt, la fuite d’information sensible, la mauvaise gestion des sorties, l’usage excessif d’outils ou la compromission de la chaîne d’approvisionnement IA.
 
-Ces risques ne disparaissent pas avec un meilleur modèle. Ils exigent une architecture de sécurité : filtrage, isolation, contrôle des permissions, validation des sorties, politiques d’accès aux outils, garde-fous, journalisation et tests adversariaux.
+Ces risques ne disparaissent pas avec un meilleur modèle. Ils exigent une architecture de sécurité : filtrage, isolation, contrôle des permissions, validation des sorties, politiques d’accès aux outils, garde-fous, journalisation et tests adversariaux. Pour les agents outillés, appliquez [les menaces OWASP des agents IA](/owasp-menaces-agents-ia) et [la Rule of Two pour sécuriser l'architecture](/agent-rules-of-two).
 
 ### 5. Une discipline économique
 

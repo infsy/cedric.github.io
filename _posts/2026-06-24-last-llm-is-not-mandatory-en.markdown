@@ -5,6 +5,7 @@ permalink: /the-best-model-will-not-save-your-ai-initiative
 title: The Best Model Will Not Save Your AI Initiative
 description: Frontier models still matter, but the success of AI projects now depends primarily on AI Engineering, operational integration, and effective governance.
 author: cedric
+last_modified_at: 2026-12-28 12:00:00 -0500
 date: 2026-06-24 14:44:39 -0400
 tags: [ai, ai-engineering, governance, llm, open-source]
 image: '/images/covers/frontier-llm.jpg'
@@ -94,13 +95,13 @@ A change in model, prompt, document pipeline, or security policy can improve one
 
 AI systems must be observable like any other critical system: latency, cost, error rate, answer quality, sources used, actions triggered, human escalations, exceptions, and incidents.
 
-Observability becomes especially important for AI agents, because they no longer merely respond: they can call tools, modify data, initiate workflows, or interact with third-party systems.
+Observability becomes especially important for AI agents, because they no longer merely respond: they can call tools, modify data, initiate workflows, or interact with third-party systems (see also [the right strategies for implementing AI agents](/agents-ai-strategie) and [the post-Mythos execution model](/cybersecurity-after-mythos)).
 
 ### 4. LLM-Specific Security
 
 The risks of LLM applications are not theoretical. The [OWASP GenAI Security Project](https://owasp.org/www-project-top-10-for-large-language-model-applications/) documents risk categories such as prompt injection, sensitive information disclosure, insecure output handling, excessive tool use, and AI supply chain compromise.
 
-These risks do not disappear with a better model. They require security architecture: filtering, isolation, permission controls, output validation, tool access policies, guardrails, logging, and adversarial testing.
+These risks do not disappear with a better model. They require security architecture: filtering, isolation, permission controls, output validation, tool access policies, guardrails, logging, and adversarial testing. For tool-using agents, apply [OWASP AI agent threats](/owasp-menaces-agents-ia) and [the Rule of Two for secure agentic architectures](/agent-rules-of-two).
 
 ### 5. Economic Discipline
 
