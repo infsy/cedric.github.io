@@ -58,9 +58,9 @@
             <!-- Language Switcher -->
             <li class="nav__item lang-switcher">
               {% if active_lang == 'fr' %}
-                <a {% static_href %}href="/en{{ en_switch_path }}"{% endstatic_href %} hreflang="en" lang="en" aria-label="{{ t.switch_lang_aria | escape }}" class="nav__link">🇬🇧 EN</a>
+                <a {% static_href %}href="/en{{ en_switch_path }}"{% endstatic_href %} hreflang="en" lang="en" class="nav__link"><span aria-hidden="true">🇬🇧</span> EN<span class="screen-reader-text"> — {{ t.switch_lang | escape }}</span></a>
               {% else %}
-                <a {% static_href %}href="{{ fr_switch_path }}"{% endstatic_href %} hreflang="fr" lang="fr" aria-label="{{ t.switch_lang_aria | escape }}" class="nav__link">🇫🇷 FR</a>
+                <a {% static_href %}href="{{ fr_switch_path }}"{% endstatic_href %} hreflang="fr" lang="fr" class="nav__link"><span aria-hidden="true">🇫🇷</span> FR<span class="screen-reader-text"> — {{ t.switch_lang | escape }}</span></a>
               {% endif %}
             </li>
 

@@ -436,18 +436,11 @@
     }
 
     .post__nav__excerpt {
-      display: -webkit-box;
       margin-bottom: 0;
       font-size: 16px;
       line-height: 1.5;
-      overflow-y: hidden;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
       color: var(--text-second-color);
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
     }
   }
 

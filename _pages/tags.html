@@ -25,7 +25,7 @@ image: '/images/110.jpg'
         </div>
 
         <nav class="tags__filter" aria-label="Filtrer par thématique">
-          <a href="{{ site.baseurl }}/tags/?tag=all" class="tags__pill is-active" data-tag="all">Toutes ({{ lang_posts.size }})</a>
+          <a href="{{ site.baseurl }}/tags/?tag=all" class="tags__pill is-active" data-tag="all" aria-current="true">Toutes ({{ lang_posts.size }})</a>
           {% for item in (0..site.tags.size) %}{% unless forloop.last %}
           {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
           {% assign lang_tag_posts = site.tags[this_word] | where: "lang", active_lang %}
@@ -37,7 +37,7 @@ image: '/images/110.jpg'
 
         <div class="tags__active-head">
           <h2 class="tags__active-title" id="js-tag-title">Tous les articles</h2>
-          <p class="tags__active-count" id="js-tag-count">{{ lang_posts.size }} articles</p>
+          <p class="tags__active-count" id="js-tag-count" role="status">{{ lang_posts.size }} articles</p>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@ image: '/images/110.jpg'
     };
 
     function applyFilter(rawTag, updateUrl) {
-      var tag = (rawTag || "all").toLowerCase().trim();
+      var tag = (rawTag || "").toLowerCase().trim() || "all";
       if (Object.prototype.hasOwnProperty.call(tagAliases, tag)) {
         tag = tagAliases[tag];
       }
@@ -87,8 +87,10 @@ image: '/images/110.jpg'
         if (match) visible++;
       });
       pills.forEach(function(pill) {
-        var pTag = pill.getAttribute("data-tag");
-        pill.classList.toggle("is-active", pTag === tag || (tag === "" && pTag === "all"));
+        var current = pill.getAttribute("data-tag") === tag;
+        pill.classList.toggle("is-active", current);
+        if (current) pill.setAttribute("aria-current", "true");
+        else pill.removeAttribute("aria-current");
       });
       if (titleEl) {
         titleEl.textContent = (tag === "all" || tag === "") ? "Tous les articles" : tag;
